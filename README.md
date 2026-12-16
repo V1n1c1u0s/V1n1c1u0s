@@ -1,15 +1,66 @@
-## Hi there 
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:06283d,100:00f0ff&height=175&section=header&text=0xCAIO%20//%20V1N1C1U0S&fontSize=36&fontColor=00f0ff&animation=fadeIn&fontAlignY=35&desc=SYSTEMS_ENGINEERING%20%7C%20CYBER_OPS%20%7C%20FULL_STACK&descSize=14&descColor=00ff41&descAlignY=58" width="100%" />
 
-My name is Caio, a software engineer based in Brazil.
+  <a href="https://git.io/typing-svg">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=2800&pause=900&color=00FF41&center=true&vCenter=true&width=680&lines=%3E+ssh+v1n1c1u0s%40node-br.local+-p+2222;%3E+Identity+verified.+Welcome%2C+Caio.;%3E+Building+secure+software+%26+low-level+systems+from+Brazil." alt="Typing SVG" />
+  </a>
+</div>
 
-## 🌐 Socials:
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/_caiomedeiros_) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/caiovinícius) 
+---
 
-# 💻 Tech Stack:
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white) ![Django](https://img.shields.io/badge/django-%23092E20.svg?style=for-the-badge&logo=django&logoColor=white) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi) ![Flask](https://img.shields.io/badge/flask-%23000.svg?style=for-the-badge&logo=flask&logoColor=white) ![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Nodemon](https://img.shields.io/badge/NODEMON-%23323330.svg?style=for-the-badge&logo=nodemon&logoColor=%BBDEAD) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![Yarn](https://img.shields.io/badge/yarn-%232C8EBB.svg?style=for-the-badge&logo=yarn&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white) ![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white) ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-a08021?style=for-the-badge&logo=firebase&logoColor=ffcd34) ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![Selenium](https://img.shields.io/badge/-selenium-%43B02A?style=for-the-badge&logo=selenium&logoColor=white) ![Puppeteer](https://img.shields.io/badge/Puppeteer-%2340B5A4.svg?style=for-the-badge&logo=Puppeteer&logoSize=auto&logoColor=black) ![CMake](https://img.shields.io/badge/CMake-%23008FBA.svg?style=for-the-badge&logo=cmake&logoColor=white)
+### `[01] SYSTEM_MANIFEST`
 
-# 📊 GitHub Stats:
-![](https://github-readme-stats.shion.dev/api?username=V1n1c1u0s&theme=slateorange&hide_border=false&include_all_commits=true&count_private=true)<br/>
-![](https://streak-stats.demolab.com/?user=V1n1c1u0s&theme=slateorange&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=V1n1c1u0s&theme=slateorange&hide_border=false&include_all_commits=true&count_private=true&layout=compact)
+```yaml
+node_identity:
+  operator: "Caio"
+  handle: "V1n1c1u0s"
+  region: "BR // SOUTH_AMERICA"
+  role: "Software Engineer"
+  architecture_focus:
+    - "Low-Level Systems & Build Toolchains"
+    - "Backend APIs & Token-Based Auth"
+    - "Full-Stack Web, Data Pipelines & Automation"
+  status: "ONLINE // READY_FOR_DEPLOY"
+```
 
+### `[02] CRYPTOGRAPHIC_IDENTITY`
+
+```text
++------------------------------------------------------------------------+
+| HARDWARE_SECURITY_MODULE : YUBIKEY // OPENPGP_SMARTCARD_MODE           |
+| KEY_STORAGE              : ON-CHIP_ISOLATED (NON-EXPORTABLE_PRIVATE)   |
+| GIT_COMMIT_INTEGRITY     : GPG_SIGNED // [VERIFIED]_BADGE_ENFORCED     |
+| SSH_AUTHENTICATION       : GPG-AGENT_FORWARDING // TOUCH_POLICY_ACTIVE |
+| SESSION_PROTOCOLS        : JWT // OAUTH2 // ZERO_TRUST_AUTH            |
++------------------------------------------------------------------------+
+```
+
+### `[03] ARSENAL_&_SUBSYSTEMS`
+
+| Camada | Módulos Ativos |
+| :--- | :--- |
+| **Systems & Core** | ![C](https://img.shields.io/badge/C-0D1117?style=flat-square&logo=c&logoColor=00F0FF) ![CMake](https://img.shields.io/badge/CMake-0D1117?style=flat-square&logo=cmake&logoColor=00F0FF) ![Python](https://img.shields.io/badge/Python-0D1117?style=flat-square&logo=python&logoColor=00FF41) ![Java](https://img.shields.io/badge/Java-0D1117?style=flat-square&logo=openjdk&logoColor=00F0FF) |
+| **Backend & Security** | ![Node.js](https://img.shields.io/badge/Node.js-0D1117?style=flat-square&logo=nodedotjs&logoColor=00FF41) ![FastAPI](https://img.shields.io/badge/FastAPI-0D1117?style=flat-square&logo=fastapi&logoColor=00FF41) ![Django](https://img.shields.io/badge/Django-0D1117?style=flat-square&logo=django&logoColor=00FF41) ![Express](https://img.shields.io/badge/Express-0D1117?style=flat-square&logo=express&logoColor=00F0FF) ![JWT](https://img.shields.io/badge/JWT-0D1117?style=flat-square&logo=jsonwebtokens&logoColor=00FF41) |
+| **Frontend & Web** | ![TypeScript](https://img.shields.io/badge/TypeScript-0D1117?style=flat-square&logo=typescript&logoColor=00F0FF) ![React](https://img.shields.io/badge/React-0D1117?style=flat-square&logo=react&logoColor=00F0FF) ![Next.js](https://img.shields.io/badge/Next.js-0D1117?style=flat-square&logo=nextdotjs&logoColor=00F0FF) |
+| **Data, Cloud & Bots** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0D1117?style=flat-square&logo=postgresql&logoColor=00F0FF) ![SQLite](https://img.shields.io/badge/SQLite-0D1117?style=flat-square&logo=sqlite&logoColor=00F0FF) ![Supabase](https://img.shields.io/badge/Supabase-0D1117?style=flat-square&logo=supabase&logoColor=00FF41) ![AWS](https://img.shields.io/badge/AWS-0D1117?style=flat-square&logo=amazonwebservices&logoColor=00F0FF) ![Puppeteer](https://img.shields.io/badge/Puppeteer-0D1117?style=flat-square&logo=puppeteer&logoColor=00F0FF) |
+
+### `[04] NETWORK_TELEMETRY`
+
+<div align="center">
+  <img height="165em" src="https://github-readme-stats.shion.dev/api?username=V1n1c1u0s&show_icons=true&include_all_commits=true&count_private=true&bg_color=0d1117&title_color=00f0ff&text_color=c9d1d9&icon_color=00ff41&border_color=00f0ff" />
+  <img height="165em" src="https://github-readme-stats.shion.dev/api/top-langs/?username=V1n1c1u0s&layout=compact&include_all_commits=true&count_private=true&bg_color=0d1117&title_color=00f0ff&text_color=c9d1d9&border_color=00f0ff" />
+  <br/>
+  <img height="165em" src="https://streak-stats.demolab.com/?user=V1n1c1u0s&background=0D1117&border=00F0FF&stroke=1F2937&ring=00F0FF&fire=00FF41&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=00F0FF&sideLabels=00F0FF&dates=8B949E" />
+</div>
+
+
+---
+
+<div align="center">
+  <a href="https://linkedin.com/in/caiovinícius">
+    <img src="https://img.shields.io/badge/LINKEDIN_UPLINK-0D1117?style=for-the-badge&logo=linkedin&logoColor=00F0FF" alt="LinkedIn" />
+  </a>
+  <a href="https://instagram.com/_caiomedeiros_">
+    <img src="https://img.shields.io/badge/INSTAGRAM_FEED-0D1117?style=for-the-badge&logo=instagram&logoColor=00FF41" alt="Instagram" />
+  </a>
+</div>
