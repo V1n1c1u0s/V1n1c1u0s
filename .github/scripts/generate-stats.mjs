@@ -47,24 +47,37 @@ const prevDay = (isoDate) => {
   return dt.toISOString().slice(0, 10);
 };
 
-const query = `
-  query($login: String!, $from: DateTime!, $to: DateTime!) {
+async function graphql(query, variables) {
+  const res = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: {
+      Authorization: `bearer ${token}`,
+      "Content-Type": "application/json",
+      "User-Agent": "github-stats-workflow",
+    },
+    body: JSON.stringify({ query, variables }),
+  });
+
+  if (!res.ok) {
+    throw new Error(`GraphQL HTTP ${res.status}: ${await res.text()}`);
+  }
+
+  const json = await res.json();
+  if (json.errors) {
+    throw new Error(JSON.stringify(json.errors));
+  }
+  return json.data;
+}
+
+const baseQuery = `
+  query($login: String!) {
     user(login: $login) {
       createdAt
       pullRequests { totalCount }
       issues { totalCount }
-      contributionsCollection(from: $from, to: $to) {
+      contributionsCollection {
         totalCommitContributions
         restrictedContributionsCount
-        contributionCalendar {
-          totalContributions
-          weeks {
-            contributionDays {
-              date
-              contributionCount
-            }
-          }
-        }
       }
       repositories(
         first: 100
@@ -87,31 +100,27 @@ const query = `
   }
 `;
 
-// Fetch rolling 365-day window (GitHub GraphQL caps contributionsCollection ranges at 1 year)
-const now = new Date();
-const to = now.toISOString();
-const from = new Date(now.getTime() - 365 * 86_400_000).toISOString();
+const calendarQuery = `
+  query($login: String!, $from: DateTime!, $to: DateTime!) {
+    user(login: $login) {
+      contributionsCollection(from: $from, to: $to) {
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              date
+              contributionCount
+            }
+          }
+        }
+      }
+    }
+  }
+`;
 
-const res = await fetch("https://api.github.com/graphql", {
-  method: "POST",
-  headers: {
-    Authorization: `bearer ${token}`,
-    "Content-Type": "application/json",
-    "User-Agent": "github-stats-workflow",
-  },
-  body: JSON.stringify({ query, variables: { login, from, to } }),
-});
+const baseData = await graphql(baseQuery, { login });
+const u = baseData.user;
 
-if (!res.ok) {
-  throw new Error(`GraphQL HTTP ${res.status}: ${await res.text()}`);
-}
-
-const json = await res.json();
-if (json.errors) {
-  throw new Error(JSON.stringify(json.errors));
-}
-
-const u = json.data.user;
 const totalStars = u.repositories.nodes.reduce(
   (sum, r) => sum + r.stargazerCount,
   0
@@ -183,16 +192,44 @@ const langsSvg = `<svg width="350" height="195" viewBox="0 0 350 195" fill="none
   ${labels}
 </svg>`;
 
-// Streak calculation from contributionCalendar (last 365d window)
-const calendar = u.contributionsCollection.contributionCalendar;
-const days = calendar.weeks
-  .flatMap((w) => w.contributionDays)
+// Fetch contribution calendars in <= 365-day slices from account creation to now
+const createdAt = new Date(u.createdAt);
+const now = new Date();
+const dayMap = new Map();
+let totalContributions = 0;
+
+let sliceStart = new Date(createdAt);
+while (sliceStart < now) {
+  const sliceEnd = new Date(
+    Math.min(now.getTime(), sliceStart.getTime() + 365 * 86_400_000)
+  );
+  const calData = await graphql(calendarQuery, {
+    login,
+    from: sliceStart.toISOString(),
+    to: sliceEnd.toISOString(),
+  });
+  const cal = calData.user.contributionsCollection.contributionCalendar;
+
+  for (const week of cal.weeks) {
+    for (const day of week.contributionDays) {
+      const prev = dayMap.get(day.date) ?? 0;
+      if (day.contributionCount > prev) {
+        dayMap.set(day.date, day.contributionCount);
+      }
+    }
+  }
+  sliceStart = new Date(sliceEnd.getTime() + 1000);
+}
+
+const days = [...dayMap.entries()]
+  .map(([date, contributionCount]) => ({ date, contributionCount }))
   .sort((a, b) => a.date.localeCompare(b.date));
 
-const dayMap = new Map(days.map((d) => [d.date, d.contributionCount]));
+totalContributions = days.reduce((sum, d) => sum + d.contributionCount, 0);
+
 const today = todayInTz(timeZone);
 
-// Longest streak
+// Longest streak across full history
 let longestLen = 0;
 let longestStart = null;
 let longestEnd = null;
@@ -236,7 +273,8 @@ if ((dayMap.get(cursor) ?? 0) > 0) {
   }
 }
 
-const totalContribLabel = `${formatShortDate(days[0]?.date || u.createdAt.slice(0, 10))} - Present`;
+const createdDate = u.createdAt.slice(0, 10);
+const totalContribLabel = `${formatShortDate(createdDate)} - Present`;
 const currentRangeLabel =
   currentLen > 0
     ? currentStart === currentEnd
@@ -256,7 +294,7 @@ const streakSvg = `<svg width="680" height="195" viewBox="0 0 680 195" fill="non
   <line x1="453" y1="28" x2="453" y2="167" stroke="#1f2937"/>
 
   <g text-anchor="middle" font-family="Segoe UI, Ubuntu, Sans-Serif">
-    <text x="113" y="84" fill="#ffffff" font-size="30" font-weight="700">${calendar.totalContributions}</text>
+    <text x="113" y="84" fill="#ffffff" font-size="30" font-weight="700">${totalContributions}</text>
     <text x="113" y="122" fill="#00f0ff" font-size="14" font-weight="700">Total Contributions</text>
     <text x="113" y="152" fill="#8b949e" font-size="12">${escapeXml(totalContribLabel)}</text>
 
