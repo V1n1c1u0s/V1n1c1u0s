@@ -1,7 +1,7 @@
 <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:06283d,100:00f0ff&height=175&section=header&text=0xCAIO%20//%20V1N1C1U0S&fontSize=36&fontColor=00f0ff&animation=fadeIn&fontAlignY=35&desc=SYSTEMS_ENGINEERING%20%7C%20CYBER_OPS%20%7C%20FULL_STACK&descSize=14&descColor=00ff41&descAlignY=58" width="100%" />
 
-  <a href="https://git.io/typing-svg">
+  <a href="https://github.com/DenverCoder1/readme-typing-svg">
     <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=2800&pause=900&color=00FF41&center=true&vCenter=true&width=680&lines=%3E+ssh+v1n1c1u0s%40node-br.local+-p+2222;%3E+Identity+verified.+Welcome%2C+Caio.;%3E+Building+secure+software+%26+low-level+systems+from+Brazil." alt="Typing SVG" />
   </a>
 </div>
@@ -47,20 +47,19 @@ node_identity:
 ### `[04] NETWORK_TELEMETRY`
 
 <div align="center">
-  <img height="165em" src="https://github-readme-stats.shion.dev/api?username=V1n1c1u0s&show_icons=true&include_all_commits=true&count_private=true&bg_color=0d1117&title_color=00f0ff&text_color=c9d1d9&icon_color=00ff41&border_color=00f0ff" />
-  <img height="165em" src="https://github-readme-stats.shion.dev/api/top-langs/?username=V1n1c1u0s&layout=compact&include_all_commits=true&count_private=true&bg_color=0d1117&title_color=00f0ff&text_color=c9d1d9&border_color=00f0ff" />
+  <img height="165" src="./assets/stats.svg" alt="GitHub Stats" />
+  <img height="165" src="./assets/top-langs.svg" alt="Top Languages" />
   <br/>
-  <img height="165em" src="https://streak-stats.demolab.com/?user=V1n1c1u0s&background=0D1117&border=00F0FF&stroke=1F2937&ring=00F0FF&fire=00FF41&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=00F0FF&sideLabels=00F0FF&dates=8B949E" />
+  <img height="165" src="https://streak-stats.demolab.com/?user=V1n1c1u0s&background=0D1117&border=00F0FF&stroke=1F2937&ring=00F0FF&fire=00FF41&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=00F0FF&sideLabels=00F0FF&dates=8B949E" alt="GitHub Streak" />
 </div>
-
 
 ---
 
 <div align="center">
-  <a href="https://linkedin.com/in/caiovinícius">
+  <a href="https://www.linkedin.com/in/caiovinícius">
     <img src="https://img.shields.io/badge/LINKEDIN_UPLINK-0D1117?style=for-the-badge&logo=linkedin&logoColor=00F0FF" alt="LinkedIn" />
   </a>
-  <a href="https://instagram.com/_caiomedeiros_">
+  <a href="https://www.instagram.com/_caiomedeiros_">
     <img src="https://img.shields.io/badge/INSTAGRAM_FEED-0D1117?style=for-the-badge&logo=instagram&logoColor=00FF41" alt="Instagram" />
   </a>
 </div>
