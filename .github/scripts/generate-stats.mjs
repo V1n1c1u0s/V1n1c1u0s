@@ -192,23 +192,24 @@ const langsSvg = `<svg width="350" height="195" viewBox="0 0 350 195" fill="none
   ${labels}
 </svg>`;
 
-// Fetch contribution calendars in <= 365-day slices from account creation to now
-const createdAt = new Date(u.createdAt);
-const now = new Date();
+// Fetch contribution calendars by calendar year from account creation to now
+const createdYear = new Date(u.createdAt).getUTCFullYear();
+const currentYear = new Date().getUTCFullYear();
 const dayMap = new Map();
-let totalContributions = 0;
 
-let sliceStart = new Date(createdAt);
-while (sliceStart < now) {
-  const sliceEnd = new Date(
-    Math.min(now.getTime(), sliceStart.getTime() + 365 * 86_400_000)
-  );
-  const calData = await graphql(calendarQuery, {
-    login,
-    from: sliceStart.toISOString(),
-    to: sliceEnd.toISOString(),
-  });
+for (let year = createdYear; year <= currentYear; year++) {
+  const from = `${year}-01-01T00:00:00Z`;
+  const to =
+    year === currentYear
+      ? new Date().toISOString()
+      : `${year}-12-31T23:59:59Z`;
+
+  const calData = await graphql(calendarQuery, { login, from, to });
   const cal = calData.user.contributionsCollection.contributionCalendar;
+
+  console.log(
+    `[stats] ${year}: total=${cal.totalContributions} weeks=${cal.weeks.length}`
+  );
 
   for (const week of cal.weeks) {
     for (const day of week.contributionDays) {
@@ -218,14 +219,16 @@ while (sliceStart < now) {
       }
     }
   }
-  sliceStart = new Date(sliceEnd.getTime() + 1000);
 }
 
 const days = [...dayMap.entries()]
   .map(([date, contributionCount]) => ({ date, contributionCount }))
   .sort((a, b) => a.date.localeCompare(b.date));
 
-totalContributions = days.reduce((sum, d) => sum + d.contributionCount, 0);
+const totalContributions = days.reduce(
+  (sum, d) => sum + d.contributionCount,
+  0
+);
 
 const today = todayInTz(timeZone);
 
