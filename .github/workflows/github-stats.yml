@@ -2,8 +2,8 @@ name: Update GitHub Stats
 
 on:
   schedule:
-    - cron: "0 */12 * * *" # Atualiza a cada 12 horas
-  workflow_dispatch: # Permite rodar manualmente na aba Actions
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,59 +13,63 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "24"
+
+      - name: Ensure assets directory exists
+        run: mkdir -p "$GITHUB_WORKSPACE/assets"
 
       - name: Generate stats SVGs
         env:
           PAT_1: ${{ secrets.STATS_TOKEN }}
         run: |
-          mkdir -p assets
+          set -euo pipefail
+          rm -rf /tmp/grs
           git clone --depth 1 https://github.com/anuraghazra/github-readme-stats.git /tmp/grs
           cd /tmp/grs
           npm ci --omit=dev
 
-          node -e '
-            const fs = require("fs");
-            const fetchStats = require("./src/fetchers/stats-fetcher");
-            const renderStatsCard = require("./src/cards/stats-card");
-            const fetchTopLanguages = require("./src/fetchers/top-languages-fetcher");
-            const renderTopLanguages = require("./src/cards/top-languages-card");
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import path from "node:path";
+            import { fetchStats } from "./src/fetchers/stats.js";
+            import { renderStatsCard } from "./src/cards/stats.js";
+            import { fetchTopLanguages } from "./src/fetchers/top-languages.js";
+            import { renderTopLanguages } from "./src/cards/top-languages.js";
 
-            (async () => {
-              const user = "V1n1c1u0s";
+            const outDir = path.join(process.env.GITHUB_WORKSPACE, "assets");
+            const user = "V1n1c1u0s";
 
-              const stats = await fetchStats(user, true, [], true);
-              fs.writeFileSync(
-                `${process.env.GITHUB_WORKSPACE}/assets/stats.svg`,
-                renderStatsCard(stats, {
-                  show_icons: true,
-                  include_all_commits: true,
-                  count_private: true,
-                  bg_color: "0d1117",
-                  title_color: "00f0ff",
-                  text_color: "c9d1d9",
-                  icon_color: "00ff41",
-                  border_color: "00f0ff",
-                })
-              );
+            const stats = await fetchStats(user, true, [], true);
+            fs.writeFileSync(
+              path.join(outDir, "stats.svg"),
+              renderStatsCard(stats, {
+                show_icons: true,
+                include_all_commits: true,
+                count_private: true,
+                bg_color: "0d1117",
+                title_color: "00f0ff",
+                text_color: "c9d1d9",
+                icon_color: "00ff41",
+                border_color: "00f0ff",
+              })
+            );
 
-              const langs = await fetchTopLanguages(user, [], 1, 0);
-              fs.writeFileSync(
-                `${process.env.GITHUB_WORKSPACE}/assets/top-langs.svg`,
-                renderTopLanguages(langs, {
-                  layout: "compact",
-                  bg_color: "0d1117",
-                  title_color: "00f0ff",
-                  text_color: "c9d1d9",
-                  border_color: "00f0ff",
-                })
-              );
-            })();
+            const langs = await fetchTopLanguages(user, [], 1, 0);
+            fs.writeFileSync(
+              path.join(outDir, "top-langs.svg"),
+              renderTopLanguages(langs, {
+                layout: "compact",
+                bg_color: "0d1117",
+                title_color: "00f0ff",
+                text_color: "c9d1d9",
+                border_color: "00f0ff",
+              })
+            );
           '
 
       - name: Commit and push updated SVGs
