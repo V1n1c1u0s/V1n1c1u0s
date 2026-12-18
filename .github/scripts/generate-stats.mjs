@@ -7,6 +7,7 @@ if (!token) {
 }
 
 const login = "V1n1c1u0s";
+const timeZone = "America/Recife";
 const workspace = process.env.GITHUB_WORKSPACE || process.cwd();
 const outDir = path.join(workspace, "assets");
 fs.mkdirSync(outDir, { recursive: true });
@@ -18,14 +19,52 @@ const escapeXml = (value) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
+const formatShortDate = (isoDate) => {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+};
+
+const todayInTz = (tz) => {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: tz,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return `${map.year}-${map.month}-${map.day}`;
+};
+
+const prevDay = (isoDate) => {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d) - 86_400_000);
+  return dt.toISOString().slice(0, 10);
+};
+
 const query = `
-  query($login: String!) {
+  query($login: String!, $from: DateTime!, $to: DateTime!) {
     user(login: $login) {
+      createdAt
       pullRequests { totalCount }
       issues { totalCount }
-      contributionsCollection {
+      contributionsCollection(from: $from, to: $to) {
         totalCommitContributions
         restrictedContributionsCount
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              date
+              contributionCount
+            }
+          }
+        }
       }
       repositories(
         first: 100
@@ -48,6 +87,11 @@ const query = `
   }
 `;
 
+// Fetch rolling 365-day window (GitHub GraphQL caps contributionsCollection ranges at 1 year)
+const now = new Date();
+const to = now.toISOString();
+const from = new Date(now.getTime() - 365 * 86_400_000).toISOString();
+
 const res = await fetch("https://api.github.com/graphql", {
   method: "POST",
   headers: {
@@ -55,7 +99,7 @@ const res = await fetch("https://api.github.com/graphql", {
     "Content-Type": "application/json",
     "User-Agent": "github-stats-workflow",
   },
-  body: JSON.stringify({ query, variables: { login } }),
+  body: JSON.stringify({ query, variables: { login, from, to } }),
 });
 
 if (!res.ok) {
@@ -139,5 +183,94 @@ const langsSvg = `<svg width="350" height="195" viewBox="0 0 350 195" fill="none
   ${labels}
 </svg>`;
 
+// Streak calculation from contributionCalendar (last 365d window)
+const calendar = u.contributionsCollection.contributionCalendar;
+const days = calendar.weeks
+  .flatMap((w) => w.contributionDays)
+  .sort((a, b) => a.date.localeCompare(b.date));
+
+const dayMap = new Map(days.map((d) => [d.date, d.contributionCount]));
+const today = todayInTz(timeZone);
+
+// Longest streak
+let longestLen = 0;
+let longestStart = null;
+let longestEnd = null;
+let runLen = 0;
+let runStart = null;
+let prevDate = null;
+
+for (const d of days) {
+  if (d.contributionCount > 0) {
+    if (prevDate && prevDay(d.date) === prevDate) {
+      runLen += 1;
+    } else {
+      runLen = 1;
+      runStart = d.date;
+    }
+    prevDate = d.date;
+    if (runLen >= longestLen) {
+      longestLen = runLen;
+      longestStart = runStart;
+      longestEnd = d.date;
+    }
+  } else {
+    runLen = 0;
+    runStart = null;
+    prevDate = null;
+  }
+}
+
+// Current streak (allows today to be 0 if yesterday had contributions)
+let currentLen = 0;
+let currentStart = null;
+let currentEnd = null;
+let cursor = (dayMap.get(today) ?? 0) > 0 ? today : prevDay(today);
+
+if ((dayMap.get(cursor) ?? 0) > 0) {
+  currentEnd = cursor;
+  while ((dayMap.get(cursor) ?? 0) > 0) {
+    currentLen += 1;
+    currentStart = cursor;
+    cursor = prevDay(cursor);
+  }
+}
+
+const totalContribLabel = `${formatShortDate(days[0]?.date || u.createdAt.slice(0, 10))} - Present`;
+const currentRangeLabel =
+  currentLen > 0
+    ? currentStart === currentEnd
+      ? formatShortDate(currentStart)
+      : `${formatShortDate(currentStart)} - ${formatShortDate(currentEnd)}`
+    : formatShortDate(today);
+const longestRangeLabel =
+  longestLen > 0
+    ? longestStart === longestEnd
+      ? formatShortDate(longestStart)
+      : `${formatShortDate(longestStart)} - ${formatShortDate(longestEnd)}`
+    : "N/A";
+
+const streakSvg = `<svg width="680" height="195" viewBox="0 0 680 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.5" y="0.5" width="679" height="194" rx="4.5" fill="#0d1117" stroke="#00f0ff"/>
+  <line x1="226" y1="28" x2="226" y2="167" stroke="#1f2937"/>
+  <line x1="453" y1="28" x2="453" y2="167" stroke="#1f2937"/>
+
+  <g text-anchor="middle" font-family="Segoe UI, Ubuntu, Sans-Serif">
+    <text x="113" y="84" fill="#ffffff" font-size="30" font-weight="700">${calendar.totalContributions}</text>
+    <text x="113" y="122" fill="#00f0ff" font-size="14" font-weight="700">Total Contributions</text>
+    <text x="113" y="152" fill="#8b949e" font-size="12">${escapeXml(totalContribLabel)}</text>
+
+    <circle cx="340" cy="76" r="34" stroke="#00f0ff" stroke-width="5" fill="none"/>
+    <text x="340" y="86" fill="#ffffff" font-size="28" font-weight="700">${currentLen}</text>
+    <text x="340" y="136" fill="#00f0ff" font-size="14" font-weight="700">Current Streak</text>
+    <text x="340" y="158" fill="#8b949e" font-size="12">${escapeXml(currentRangeLabel)}</text>
+
+    <text x="566" y="84" fill="#ffffff" font-size="30" font-weight="700">${longestLen}</text>
+    <text x="566" y="122" fill="#00f0ff" font-size="14" font-weight="700">Longest Streak</text>
+    <text x="566" y="152" fill="#8b949e" font-size="12">${escapeXml(longestRangeLabel)}</text>
+  </g>
+</svg>`;
+
 fs.writeFileSync(path.join(outDir, "stats.svg"), statsSvg);
 fs.writeFileSync(path.join(outDir, "top-langs.svg"), langsSvg);
+fs.writeFileSync(path.join(outDir, "streak.svg"), streakSvg);
