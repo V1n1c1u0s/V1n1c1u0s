@@ -1,0 +1,20 @@
+<svg width="680" height="195" viewBox="0 0 680 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.5" y="0.5" width="679" height="194" rx="4.5" fill="#0d1117" stroke="#00f0ff"/>
+  <line x1="226" y1="28" x2="226" y2="167" stroke="#1f2937"/>
+  <line x1="453" y1="28" x2="453" y2="167" stroke="#1f2937"/>
+
+  <g text-anchor="middle" font-family="Segoe UI, Ubuntu, Sans-Serif">
+    <text x="113" y="84" fill="#ffffff" font-size="30" font-weight="700">164</text>
+    <text x="113" y="122" fill="#00f0ff" font-size="14" font-weight="700">Total Contributions</text>
+    <text x="113" y="152" fill="#8b949e" font-size="12">Dec 18, 2025 - Present</text>
+
+    <circle cx="340" cy="76" r="34" stroke="#00f0ff" stroke-width="5" fill="none"/>
+    <text x="340" y="86" fill="#ffffff" font-size="28" font-weight="700">1</text>
+    <text x="340" y="136" fill="#00f0ff" font-size="14" font-weight="700">Current Streak</text>
+    <text x="340" y="158" fill="#8b949e" font-size="12">Dec 18, 2026</text>
+
+    <text x="566" y="84" fill="#ffffff" font-size="30" font-weight="700">3</text>
+    <text x="566" y="122" fill="#00f0ff" font-size="14" font-weight="700">Longest Streak</text>
+    <text x="566" y="152" fill="#8b949e" font-size="12">Dec 14, 2026 - Dec 16, 2026</text>
+  </g>
+</svg>
