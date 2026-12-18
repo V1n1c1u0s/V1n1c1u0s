@@ -1,0 +1,11 @@
+<svg width="450" height="195" viewBox="0 0 450 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.5" y="0.5" width="449" height="194" rx="4.5" fill="#0d1117" stroke="#00f0ff"/>
+  <text x="25" y="36" fill="#00f0ff" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="18" font-weight="700">V1n1c1u0s&apos;s GitHub Stats</text>
+  <g font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14" font-weight="600" fill="#c9d1d9">
+    <text x="25" y="72">Total Stars Earned:</text><text x="245" y="72" fill="#00ff41">0</text>
+    <text x="25" y="99">Total Commits (last yr):</text><text x="245" y="99" fill="#00ff41">144</text>
+    <text x="25" y="126">Total PRs:</text><text x="245" y="126" fill="#00ff41">9</text>
+    <text x="25" y="153">Total Issues:</text><text x="245" y="153" fill="#00ff41">0</text>
+    <text x="25" y="180">Owned Repos:</text><text x="245" y="180" fill="#00ff41">35</text>
+  </g>
+</svg>
