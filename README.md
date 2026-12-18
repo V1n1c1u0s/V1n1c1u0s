@@ -50,7 +50,7 @@ node_identity:
   <img height="165" src="./assets/stats.svg" alt="GitHub Stats" />
   <img height="165" src="./assets/top-langs.svg" alt="Top Languages" />
   <br/>
-  <img height="165" src="https://streak-stats.demolab.com/?user=V1n1c1u0s&background=0D1117&border=00F0FF&stroke=1F2937&ring=00F0FF&fire=00FF41&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=00F0FF&sideLabels=00F0FF&dates=8B949E" alt="GitHub Streak" />
+  <img height="165" src="./assets/streak.svg" alt="GitHub Streak" />
 </div>
 
 ---
