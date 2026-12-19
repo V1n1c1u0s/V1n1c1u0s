@@ -6,7 +6,7 @@
   <line x1="627" y1="32" x2="627" y2="163" stroke="#1f2937"/>
   <g text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
     <text x="156" y="54" fill="#8b949e" font-size="11.5" letter-spacing="1.4">TOTAL CONTRIBUTIONS</text>
-    <text x="156" y="108" fill="#e6edf3" font-size="38" font-weight="700">505</text>
+    <text x="156" y="108" fill="#e6edf3" font-size="38" font-weight="700">506</text>
     <text x="156" y="156" fill="#00f0ff" font-size="12">Jan 11, 2021 - Present</text>
 
     <circle cx="470" cy="88" r="42" stroke="#1f2937" stroke-width="7" fill="none"/>
