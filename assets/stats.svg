@@ -1,18 +1,33 @@
-<svg width="450" height="195" viewBox="0 0 450 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="460" height="240" viewBox="0 0 460 240" fill="none" xmlns="http://www.w3.org/2000/svg">
   
-  <rect width="450" height="195" rx="8" fill="#0d1117"/>
-  <rect x="0.5" y="0.5" width="449" height="194" rx="7.5" stroke="#1f2937"/>
-  <path d="M 0.5 20 L 0.5 8 Q 0.5 0.5 8 0.5 L 20 0.5" stroke="#00f0ff" stroke-width="1.5" fill="none"/>
-  <path d="M 449.5 175 L 449.5 187 Q 449.5 194.5 442 194.5 L 430 194.5" stroke="#00ff41" stroke-width="1.5" fill="none"/>
-  <rect x="1" y="1" width="448" height="32" rx="7" fill="#091821"/>
-  <line x1="0" y1="33" x2="450" y2="33" stroke="#1f2937"/>
-  <text x="18" y="21" fill="#00f0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2">GITHUB_STATS</text>
-  <text x="432" y="21" text-anchor="end" fill="#00ff41" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" letter-spacing="1">LIVE // 12H</text>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">
-    <text x="22" y="64" fill="#8b949e">Total Stars Earned:</text><text x="428" y="64" text-anchor="end" fill="#00ff41" font-weight="700">0</text>
-    <text x="22" y="92" fill="#8b949e">Total Commits (last yr):</text><text x="428" y="92" text-anchor="end" fill="#00ff41" font-weight="700">156</text>
-    <text x="22" y="120" fill="#8b949e">Total PRs:</text><text x="428" y="120" text-anchor="end" fill="#00ff41" font-weight="700">9</text>
-    <text x="22" y="148" fill="#8b949e">Total Issues:</text><text x="428" y="148" text-anchor="end" fill="#00ff41" font-weight="700">0</text>
-    <text x="22" y="176" fill="#8b949e">Owned Repos:</text><text x="428" y="176" text-anchor="end" fill="#00ff41" font-weight="700">35</text>
+  <rect width="460" height="240" rx="10" fill="#0d1117"/>
+  <rect x="0.75" y="0.75" width="458.5" height="238.5" rx="9.25" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+    <circle cx="28" cy="30" r="4" fill="#00ff41"/>
+    <text x="40" y="34" fill="#e6edf3" font-size="12" font-weight="700" letter-spacing="1.2">SYS_STATS <tspan fill="#5c6b7a">// V1N1C1U0S</tspan></text>
+    <text x="436" y="34" text-anchor="end" fill="#00f0ff" font-size="10.5" font-weight="700" letter-spacing="1">GRAPHQL·OK</text>
+    <line x1="20" y1="50" x2="440" y2="50" stroke="#1f2937"/>
+
+    <!-- Top row: 2 tiles -->
+    <rect x="20" y="64" width="204" height="74" rx="7" fill="#101720" stroke="#1f2937"/>
+    <text x="34" y="88" fill="#8b949e" font-size="10.5" letter-spacing="1">TOTAL STARS</text>
+    <text x="34" y="122" fill="#00f0ff" font-size="26" font-weight="700">0</text>
+
+    <rect x="236" y="64" width="204" height="74" rx="7" fill="#101720" stroke="#1f2937"/>
+    <text x="250" y="88" fill="#8b949e" font-size="10.5" letter-spacing="1">COMMITS (1Y)</text>
+    <text x="250" y="122" fill="#00ff41" font-size="26" font-weight="700">157</text>
+
+    <!-- Bottom row: 3 tiles -->
+    <rect x="20" y="148" width="131" height="72" rx="7" fill="#101720" stroke="#1f2937"/>
+    <text x="32" y="170" fill="#8b949e" font-size="10" letter-spacing="0.8">PULL REQ</text>
+    <text x="32" y="202" fill="#e6edf3" font-size="22" font-weight="700">9</text>
+
+    <rect x="164" y="148" width="132" height="72" rx="7" fill="#101720" stroke="#1f2937"/>
+    <text x="176" y="170" fill="#8b949e" font-size="10" letter-spacing="0.8">ISSUES</text>
+    <text x="176" y="202" fill="#e6edf3" font-size="22" font-weight="700">0</text>
+
+    <rect x="309" y="148" width="131" height="72" rx="7" fill="#101720" stroke="#1f2937"/>
+    <text x="321" y="170" fill="#8b949e" font-size="10" letter-spacing="0.8">OWNED REPOS</text>
+    <text x="321" y="202" fill="#00f0ff" font-size="22" font-weight="700">35</text>
   </g>
 </svg>
