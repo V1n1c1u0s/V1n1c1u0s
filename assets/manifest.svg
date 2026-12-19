@@ -1,0 +1,29 @@
+<svg width="900" height="220" viewBox="0 0 900 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="220" rx="8" fill="#0d1117" />
+  <rect x="0.5" y="0.5" width="899" height="219" rx="7.5" stroke="#1f2937" />
+  <path d="M 0.5 20 L 0.5 8 Q 0.5 0.5 8 0.5 L 20 0.5" stroke="#00f0ff" stroke-width="1.5" fill="none" />
+  <path d="M 899.5 200 L 899.5 212 Q 899.5 219.5 892 219.5 L 880 219.5" stroke="#00ff41" stroke-width="1.5" fill="none" />
+
+  
+  <rect x="1" y="1" width="898" height="34" rx="7" fill="#091821" />
+  <line x1="0" y1="35" x2="900" y2="35" stroke="#1f2937" />
+  <text x="20" y="23" fill="#00f0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.5">[01] SYSTEM_MANIFEST</text>
+  <text x="880" y="23" text-anchor="end" fill="#00ff41" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="1">YAML // READ_ONLY</text>
+
+  
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">
+    <text x="24" y="64" fill="#00f0ff">node_identity:</text>
+    <text x="42" y="88"><tspan fill="#8b949e">operator: </tspan><tspan fill="#e6edf3">"Caio"</tspan></text>
+    <text x="42" y="110"><tspan fill="#8b949e">handle:   </tspan><tspan fill="#00ff41">"V1n1c1u0s"</tspan></text>
+    <text x="42" y="132"><tspan fill="#8b949e">region:   </tspan><tspan fill="#e6edf3">"BR // SOUTH_AMERICA"</tspan></text>
+    <text x="42" y="154"><tspan fill="#8b949e">role:     </tspan><tspan fill="#e6edf3">"Software Engineer"</tspan></text>
+    <text x="42" y="182"><tspan fill="#8b949e">status:   </tspan><tspan fill="#00ff41">"ONLINE // READY_FOR_DEPLOY"</tspan></text>
+
+    
+    <line x1="430" y1="54" x2="430" y2="196" stroke="#1f2937" stroke-dasharray="4 4" />
+    <text x="458" y="64" fill="#00f0ff">focus:</text>
+    <text x="472" y="92" fill="#e6edf3"><tspan fill="#00ff41">▸ </tspan>Low-Level Systems &amp; Build Toolchains</text>
+    <text x="472" y="122" fill="#e6edf3"><tspan fill="#00ff41">▸ </tspan>Backend APIs &amp; Token-Based Auth</text>
+    <text x="472" y="152" fill="#e6edf3"><tspan fill="#00ff41">▸ </tspan>Full-Stack Web, Data Pipelines &amp; Automation</text>
+  </g>
+</svg>
