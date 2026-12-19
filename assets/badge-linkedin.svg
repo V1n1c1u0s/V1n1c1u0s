@@ -1,8 +1,8 @@
-<svg width="320" height="46" viewBox="0 0 320 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0.75" y="0.75" width="318.5" height="44.5" rx="8.25" fill="#0d1117" stroke="#1f2937" stroke-width="1.5" />
-  <text x="160" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" letter-spacing="1.2">
+<svg width="450" height="48" viewBox="0 0 450 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.75" y="0.75" width="448.5" height="46.5" rx="10" fill="#0d1117" stroke="#22303c" stroke-width="1.5" />
+  <text x="225" y="29" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="1.4">
     <tspan fill="#00f0ff">LINKEDIN</tspan>
-    <tspan fill="#5c6b7a"> // </tspan>
+    <tspan fill="#3d4d5c"> // </tspan>
     <tspan fill="#e6edf3">caiovinícius</tspan>
   </text>
 </svg>

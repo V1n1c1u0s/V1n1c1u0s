@@ -1,29 +1,18 @@
-<svg width="460" height="310" viewBox="0 0 460 310" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="460" height="310" rx="10" fill="#0d1117" />
-  <rect x="0.75" y="0.75" width="458.5" height="308.5" rx="9.25" stroke="#1f2937" stroke-width="1.5" />
-  <rect x="1" y="1" width="458" height="44" rx="9" fill="#091821" />
-  <line x1="0" y1="45" x2="460" y2="45" stroke="#1f2937" />
-
+<svg width="460" height="312" viewBox="0 0 460 312" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.75" y="0.75" width="458.5" height="310.5" rx="12" fill="#0d1117" stroke="#22303c" stroke-width="1.5" />
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
-    <text x="24" y="28" fill="#00f0ff" font-size="13" font-weight="700" letter-spacing="1.2">[01] <tspan fill="#e6edf3">SYSTEM_MANIFEST</tspan></text>
-    <text x="436" y="28" text-anchor="end" fill="#8b949e" font-size="11" letter-spacing="1">YAML</text>
+    <text x="26" y="38" fill="#00f0ff" font-size="13" font-weight="700" letter-spacing="1.4">[01] <tspan fill="#e6edf3">SYSTEM_MANIFEST</tspan></text>
+    <text x="434" y="38" text-anchor="end" fill="#6e7c8a" font-size="11" letter-spacing="1.4">YAML</text>
+    <line x1="26" y1="54" x2="434" y2="54" stroke="#1b2632" />
 
-    <text x="26" y="82" font-size="13">
-      <tspan fill="#00ff41">operator:</tspan> <tspan fill="#e6edf3">"Caio Medeiros"</tspan>
-    </text>
-    <text x="26" y="110" font-size="13">
-      <tspan fill="#00ff41">handle:</tspan>   <tspan fill="#e6edf3">"V1n1c1u0s"</tspan>
-    </text>
-    <text x="26" y="138" font-size="13">
-      <tspan fill="#00ff41">role:</tspan>     <tspan fill="#e6edf3">"Software Engineer"</tspan>
-    </text>
-    <text x="26" y="166" font-size="13">
-      <tspan fill="#00ff41">region:</tspan>   <tspan fill="#e6edf3">"Recife / BR (UTC-3)"</tspan>
-    </text>
+    <text x="26" y="88" font-size="13"><tspan fill="#00ff41">operator:</tspan>  <tspan fill="#f0f6fc">"Caio Medeiros"</tspan></text>
+    <text x="26" y="116" font-size="13"><tspan fill="#00ff41">handle:</tspan>    <tspan fill="#f0f6fc">"V1n1c1u0s"</tspan></text>
+    <text x="26" y="144" font-size="13"><tspan fill="#00ff41">role:</tspan>      <tspan fill="#f0f6fc">"Software Engineer"</tspan></text>
+    <text x="26" y="172" font-size="13"><tspan fill="#00ff41">region:</tspan>    <tspan fill="#f0f6fc">"Recife / BR (UTC-3)"</tspan></text>
 
-    <text x="26" y="198" fill="#00ff41" font-size="13">focus:</text>
-    <text x="42" y="226" fill="#00f0ff" font-size="12.5">▸ <tspan fill="#c9d1d9">Low-Level Systems &amp; Toolchains</tspan></text>
-    <text x="42" y="254" fill="#00f0ff" font-size="12.5">▸ <tspan fill="#c9d1d9">Backend APIs &amp; Token Auth</tspan></text>
-    <text x="42" y="282" fill="#00f0ff" font-size="12.5">▸ <tspan fill="#c9d1d9">Full-Stack &amp; Telemetry Pipelines</tspan></text>
+    <text x="26" y="208" fill="#00ff41" font-size="13">focus:</text>
+    <text x="40" y="236" fill="#00f0ff" font-size="12.5">▸ <tspan fill="#c9d1d9">Low-Level Systems &amp; Toolchains</tspan></text>
+    <text x="40" y="262" fill="#00f0ff" font-size="12.5">▸ <tspan fill="#c9d1d9">Backend APIs &amp; Token Auth</tspan></text>
+    <text x="40" y="288" fill="#00f0ff" font-size="12.5">▸ <tspan fill="#c9d1d9">Full-Stack &amp; Telemetry Pipelines</tspan></text>
   </g>
 </svg>
