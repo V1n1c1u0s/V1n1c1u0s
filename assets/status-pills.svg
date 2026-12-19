@@ -1,0 +1,20 @@
+<svg width="940" height="44" viewBox="0 0 940 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2">
+    
+    <rect x="206" y="4" width="108" height="36" rx="18" fill="#0d1117" stroke="#1f3b28" stroke-width="1.5" />
+    <circle cx="228" cy="22" r="4" fill="#00ff41" />
+    <text x="241" y="26.5" fill="#00ff41">ONLINE</text>
+
+    
+    <rect x="330" y="4" width="146" height="36" rx="18" fill="#0d1117" stroke="#1b3a44" stroke-width="1.5" />
+    <text x="403" y="26.5" text-anchor="middle" fill="#00f0ff">GPG VERIFIED</text>
+
+    
+    <rect x="492" y="4" width="132" height="36" rx="18" fill="#0d1117" stroke="#1f2937" stroke-width="1.5" />
+    <text x="558" y="26.5" text-anchor="middle" fill="#c9d1d9">BR // UTC-3</text>
+
+    
+    <rect x="640" y="4" width="142" height="36" rx="18" fill="#0d1117" stroke="#1f2937" stroke-width="1.5" />
+    <text x="711" y="26.5" text-anchor="middle" fill="#c9d1d9">HSM: YUBIKEY</text>
+  </g>
+</svg>
