@@ -12,12 +12,12 @@
   <line x1="453" y1="52" x2="453" y2="174" stroke="#1f2937" stroke-dasharray="4 4"/>
 
   <g text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
-    <text x="113" y="94" fill="#e6edf3" font-size="30" font-weight="700">497</text>
+    <text x="113" y="94" fill="#e6edf3" font-size="30" font-weight="700">498</text>
     <text x="113" y="130" fill="#00f0ff" font-size="12.5" font-weight="700" letter-spacing="0.8">TOTAL CONTRIBUTIONS</text>
     <text x="113" y="156" fill="#8b949e" font-size="11">Jan 11, 2021 - Present</text>
 
     <circle cx="340" cy="88" r="34" stroke="#1f2937" stroke-width="5" fill="#111923"/>
-    <circle cx="340" cy="88" r="34" stroke="#00f0ff" stroke-width="4" stroke-dasharray="160 54" stroke-linecap="round" fill="none" transform="rotate(-90 340 88)"/>
+    <circle cx="340" cy="88" r="34" stroke="#00f0ff" stroke-width="4" stroke-dasharray="38.5 175.1" stroke-linecap="round" fill="none" transform="rotate(-90 340 88)"/>
     <text x="340" y="97" fill="#00ff41" font-size="26" font-weight="700">2</text>
     <text x="340" y="142" fill="#00f0ff" font-size="12.5" font-weight="700" letter-spacing="0.8">CURRENT STREAK</text>
     <text x="340" y="164" fill="#8b949e" font-size="11">Dec 18, 2026 - Dec 19, 2026</text>
