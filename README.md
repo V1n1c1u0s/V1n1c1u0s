@@ -12,23 +12,25 @@
   <img src="./assets/crypto.svg" width="100%" alt="Cryptographic Identity" />
 </div>
 
+<br/>
 
 <div align="center">
   <img src="./assets/arsenal.svg" width="100%" alt="Arsenal and Subsystems" />
-  <br/><br/>
-  <img src="./assets/stats.svg" width="49%" alt="GitHub Stats" />
-  <img src="./assets/top-langs.svg" width="49%" alt="Top Languages" />
-  <br/><br/>
-  <img src="./assets/streak.svg" width="100%" alt="GitHub Streak" />
 </div>
 
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="./assets/stats.svg" width="100%" alt="GitHub Stats" /></td>
+    <td width="50%" align="center"><img src="./assets/top-langs.svg" width="100%" alt="Top Languages" /></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="./assets/streak.svg" width="100%" alt="GitHub Streak" /></td>
+  </tr>
+</table>
+
+<br/>
 
 <div align="center">
-  <a href="https://www.linkedin.com/in/caiovinícius">
-    <img src="https://img.shields.io/badge/LINKEDIN_UPLINK-0D1117?style=for-the-badge&logo=linkedin&logoColor=00F0FF" alt="LinkedIn" />
-  </a>
-  &nbsp;
-  <a href="https://www.instagram.com/_caiomedeiros_">
-    <img src="https://img.shields.io/badge/INSTAGRAM_FEED-0D1117?style=for-the-badge&logo=instagram&logoColor=00FF41" alt="Instagram" />
-  </a>
+  <a href="https://www.linkedin.com/in/caiovinícius"><img src="https://img.shields.io/badge/LINKEDIN_UPLINK-0D1117?style=for-the-badge&logo=linkedin&logoColor=00F0FF" alt="LinkedIn" /></a>
+  <a href="https://www.instagram.com/_caiomedeiros_"><img src="https://img.shields.io/badge/INSTAGRAM_FEED-0D1117?style=for-the-badge&logo=instagram&logoColor=00FF41" alt="Instagram" /></a>
 </div>

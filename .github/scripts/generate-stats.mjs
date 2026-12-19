@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const token = process.env.GITHUB_TOKEN || process.env.STATS_TOKEN;
+const token = process.env.STATS_TOKEN || process.env.GITHUB_TOKEN;
 if (!token) {
   throw new Error("STATS_TOKEN or GITHUB_TOKEN secret is missing");
 }
@@ -158,7 +158,7 @@ const statsSvg = `<svg width="450" height="195" viewBox="0 0 450 195" fill="none
   </g>
 </svg>`;
 
-// 2. top-langs.svg (350x195)
+// 2. top-langs.svg (450x195 — matched to stats.svg)
 const langMap = new Map();
 for (const repo of u.repositories.nodes) {
   for (const edge of repo.languages.edges) {
@@ -179,7 +179,7 @@ const top = [...langMap.entries()]
 const totalSize = top.reduce((s, [, v]) => s + v.size, 0) || 1;
 
 let offset = 0;
-const barWidth = 306;
+const barWidth = 406;
 const bars = top
   .map(([, v]) => {
     const w = (v.size / totalSize) * barWidth;
@@ -192,7 +192,7 @@ const bars = top
 const labels = top
   .map(([name, v], i) => {
     const pct = ((v.size / totalSize) * 100).toFixed(1);
-    const col = i % 2 === 0 ? 22 : 182;
+    const col = i % 2 === 0 ? 22 : 232;
     const row = 104 + Math.floor(i / 2) * 28;
     return `
     <circle cx="${col + 4}" cy="${row - 4}" r="4.5" fill="${escapeXml(v.color)}" />
@@ -200,8 +200,8 @@ const labels = top
   })
   .join("");
 
-const langsSvg = `<svg width="350" height="195" viewBox="0 0 350 195" fill="none" xmlns="http://www.w3.org/2000/svg">
-  ${hudFrame(350, 195, "TOP_LANGUAGES", "BYTES")}
+const langsSvg = `<svg width="450" height="195" viewBox="0 0 450 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+  ${hudFrame(450, 195, "TOP_LANGUAGES", "BYTES")}
   <g transform="translate(22, 56)">
     <rect x="0" y="0" width="${barWidth}" height="10" rx="5" fill="#161b22"/>
     ${bars}
@@ -308,6 +308,16 @@ const longestRangeLabel =
       : `${formatShortDate(longestStart)} - ${formatShortDate(longestEnd)}`
     : "N/A";
 
+const radius = 34;
+const circumference = 2 * Math.PI * radius;
+const streakTargetDays = 30;
+const ratio =
+  currentLen > 0
+    ? Math.max(0.18, Math.min(1, currentLen / streakTargetDays))
+    : 0;
+const arcLen = (circumference * ratio).toFixed(1);
+const gapLen = (circumference - Number(arcLen)).toFixed(1);
+
 // 3. streak.svg (680x195)
 const streakSvg = `<svg width="680" height="195" viewBox="0 0 680 195" fill="none" xmlns="http://www.w3.org/2000/svg">
   ${hudFrame(680, 195, "[04] NETWORK_TELEMETRY // STREAK", "ALL_TIME")}
@@ -319,8 +329,8 @@ const streakSvg = `<svg width="680" height="195" viewBox="0 0 680 195" fill="non
     <text x="113" y="130" fill="#00f0ff" font-size="12.5" font-weight="700" letter-spacing="0.8">TOTAL CONTRIBUTIONS</text>
     <text x="113" y="156" fill="#8b949e" font-size="11">${escapeXml(totalContribLabel)}</text>
 
-    <circle cx="340" cy="88" r="34" stroke="#1f2937" stroke-width="5" fill="#111923"/>
-    <circle cx="340" cy="88" r="34" stroke="#00f0ff" stroke-width="4" stroke-dasharray="160 54" stroke-linecap="round" fill="none" transform="rotate(-90 340 88)"/>
+    <circle cx="340" cy="88" r="${radius}" stroke="#1f2937" stroke-width="5" fill="#111923"/>
+    <circle cx="340" cy="88" r="${radius}" stroke="#00f0ff" stroke-width="4" stroke-dasharray="${arcLen} ${gapLen}" stroke-linecap="round" fill="none" transform="rotate(-90 340 88)"/>
     <text x="340" y="97" fill="#00ff41" font-size="26" font-weight="700">${currentLen}</text>
     <text x="340" y="142" fill="#00f0ff" font-size="12.5" font-weight="700" letter-spacing="0.8">CURRENT STREAK</text>
     <text x="340" y="164" fill="#8b949e" font-size="11">${escapeXml(currentRangeLabel)}</text>
