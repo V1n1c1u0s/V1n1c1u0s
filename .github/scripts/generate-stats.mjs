@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const token = process.env.GITHUB_TOKEN;
+const token = process.env.GITHUB_TOKEN || process.env.STATS_TOKEN;
 if (!token) {
-  throw new Error("STATS_TOKEN secret is missing");
+  throw new Error("STATS_TOKEN or GITHUB_TOKEN secret is missing");
 }
 
 const login = "V1n1c1u0s";
