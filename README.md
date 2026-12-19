@@ -18,19 +18,24 @@
   <img src="./assets/arsenal.svg" width="100%" alt="Arsenal and Subsystems" />
 </div>
 
+<br/>
+
 <table>
   <tr>
-    <td width="50%" align="center"><img src="./assets/stats.svg" width="100%" alt="GitHub Stats" /></td>
-    <td width="50%" align="center"><img src="./assets/top-langs.svg" width="100%" alt="Top Languages" /></td>
+    <th colspan="2" align="left"><code>[04] NETWORK_TELEMETRY</code> &nbsp; <code>LIVE</code></th>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="./assets/streak.svg" width="100%" alt="GitHub Streak" /></td>
+    <td width="50%" valign="top"><img src="./assets/stats.svg" width="100%" alt="SYS_STATS" /></td>
+    <td width="50%" valign="top"><img src="./assets/top-langs.svg" width="100%" alt="LANG_MATRIX" /></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="./assets/streak.svg" width="100%" alt="Streak Telemetry" /></td>
   </tr>
 </table>
 
 <br/>
 
 <div align="center">
-  <a href="https://www.linkedin.com/in/caiovinícius"><img src="https://img.shields.io/badge/LINKEDIN_UPLINK-0D1117?style=for-the-badge&logo=linkedin&logoColor=00F0FF" alt="LinkedIn" /></a>
-  <a href="https://www.instagram.com/_caiomedeiros_"><img src="https://img.shields.io/badge/INSTAGRAM_FEED-0D1117?style=for-the-badge&logo=instagram&logoColor=00FF41" alt="Instagram" /></a>
+  <a href="https://www.linkedin.com/in/caiovinícius"><img src="./assets/badge-linkedin.svg" width="48%" alt="LINKEDIN // caiovinícius" /></a>
+  <a href="https://www.instagram.com/_caiomedeiros_/"><img src="./assets/badge-instagram.svg" width="48%" alt="INSTAGRAM // _caiomedeiros_" /></a>
 </div>

@@ -47,19 +47,9 @@ const prevDay = (isoDate) => {
   return dt.toISOString().slice(0, 10);
 };
 
-const hudFrame = (w, h, title, rightLabel = "") => `
-  <rect width="${w}" height="${h}" rx="8" fill="#0d1117"/>
-  <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="7.5" stroke="#1f2937"/>
-  <path d="M 0.5 20 L 0.5 8 Q 0.5 0.5 8 0.5 L 20 0.5" stroke="#00f0ff" stroke-width="1.5" fill="none"/>
-  <path d="M ${w - 0.5} ${h - 20} L ${w - 0.5} ${h - 8} Q ${w - 0.5} ${h - 0.5} ${w - 8} ${h - 0.5} L ${w - 20} ${h - 0.5}" stroke="#00ff41" stroke-width="1.5" fill="none"/>
-  <rect x="1" y="1" width="${w - 2}" height="32" rx="7" fill="#091821"/>
-  <line x1="0" y1="33" x2="${w}" y2="33" stroke="#1f2937"/>
-  <text x="18" y="21" fill="#00f0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2">${escapeXml(title)}</text>
-  ${
-    rightLabel
-      ? `<text x="${w - 18}" y="21" text-anchor="end" fill="#00ff41" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" letter-spacing="1">${escapeXml(rightLabel)}</text>`
-      : ""
-  }`;
+const panelShell = (w, h) => `
+  <rect width="${w}" height="${h}" rx="10" fill="#0d1117"/>
+  <rect x="0.75" y="0.75" width="${w - 1.5}" height="${h - 1.5}" rx="9.25" stroke="#1f2937" stroke-width="1.5"/>`;
 
 async function graphql(query, variables) {
   const res = await fetch("https://api.github.com/graphql", {
@@ -146,19 +136,40 @@ const totalPRs = u.pullRequests.totalCount;
 const totalIssues = u.issues.totalCount;
 const totalRepos = u.repositories.totalCount;
 
-// 1. stats.svg (450x195)
-const statsSvg = `<svg width="450" height="195" viewBox="0 0 450 195" fill="none" xmlns="http://www.w3.org/2000/svg">
-  ${hudFrame(450, 195, "GITHUB_STATS", "LIVE // 12H")}
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">
-    <text x="22" y="64" fill="#8b949e">Total Stars Earned:</text><text x="428" y="64" text-anchor="end" fill="#00ff41" font-weight="700">${totalStars}</text>
-    <text x="22" y="92" fill="#8b949e">Total Commits (last yr):</text><text x="428" y="92" text-anchor="end" fill="#00ff41" font-weight="700">${totalCommits}</text>
-    <text x="22" y="120" fill="#8b949e">Total PRs:</text><text x="428" y="120" text-anchor="end" fill="#00ff41" font-weight="700">${totalPRs}</text>
-    <text x="22" y="148" fill="#8b949e">Total Issues:</text><text x="428" y="148" text-anchor="end" fill="#00ff41" font-weight="700">${totalIssues}</text>
-    <text x="22" y="176" fill="#8b949e">Owned Repos:</text><text x="428" y="176" text-anchor="end" fill="#00ff41" font-weight="700">${totalRepos}</text>
+// 1. stats.svg (460x240) — SYS_STATS card
+const statsSvg = `<svg width="460" height="240" viewBox="0 0 460 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  ${panelShell(460, 240)}
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+    <circle cx="28" cy="30" r="4" fill="#00ff41"/>
+    <text x="40" y="34" fill="#e6edf3" font-size="12" font-weight="700" letter-spacing="1.2">SYS_STATS <tspan fill="#5c6b7a">// ${escapeXml(login.toUpperCase())}</tspan></text>
+    <text x="436" y="34" text-anchor="end" fill="#00f0ff" font-size="10.5" font-weight="700" letter-spacing="1">GRAPHQL·OK</text>
+    <line x1="20" y1="50" x2="440" y2="50" stroke="#1f2937"/>
+
+    <!-- Top row: 2 tiles -->
+    <rect x="20" y="64" width="204" height="74" rx="7" fill="#101720" stroke="#1f2937"/>
+    <text x="34" y="88" fill="#8b949e" font-size="10.5" letter-spacing="1">TOTAL STARS</text>
+    <text x="34" y="122" fill="#00f0ff" font-size="26" font-weight="700">${totalStars}</text>
+
+    <rect x="236" y="64" width="204" height="74" rx="7" fill="#101720" stroke="#1f2937"/>
+    <text x="250" y="88" fill="#8b949e" font-size="10.5" letter-spacing="1">COMMITS (1Y)</text>
+    <text x="250" y="122" fill="#00ff41" font-size="26" font-weight="700">${totalCommits}</text>
+
+    <!-- Bottom row: 3 tiles -->
+    <rect x="20" y="148" width="131" height="72" rx="7" fill="#101720" stroke="#1f2937"/>
+    <text x="32" y="170" fill="#8b949e" font-size="10" letter-spacing="0.8">PULL REQ</text>
+    <text x="32" y="202" fill="#e6edf3" font-size="22" font-weight="700">${totalPRs}</text>
+
+    <rect x="164" y="148" width="132" height="72" rx="7" fill="#101720" stroke="#1f2937"/>
+    <text x="176" y="170" fill="#8b949e" font-size="10" letter-spacing="0.8">ISSUES</text>
+    <text x="176" y="202" fill="#e6edf3" font-size="22" font-weight="700">${totalIssues}</text>
+
+    <rect x="309" y="148" width="131" height="72" rx="7" fill="#101720" stroke="#1f2937"/>
+    <text x="321" y="170" fill="#8b949e" font-size="10" letter-spacing="0.8">OWNED REPOS</text>
+    <text x="321" y="202" fill="#00f0ff" font-size="22" font-weight="700">${totalRepos}</text>
   </g>
 </svg>`;
 
-// 2. top-langs.svg (450x195 — matched to stats.svg)
+// 2. top-langs.svg (460x240) — LANG_MATRIX card
 const langMap = new Map();
 for (const repo of u.repositories.nodes) {
   for (const edge of repo.languages.edges) {
@@ -179,34 +190,43 @@ const top = [...langMap.entries()]
 const totalSize = top.reduce((s, [, v]) => s + v.size, 0) || 1;
 
 let offset = 0;
-const barWidth = 406;
+const barWidth = 420;
+const gap = 4;
+const usableWidth = barWidth - gap * Math.max(0, top.length - 1);
 const bars = top
   .map(([, v]) => {
-    const w = (v.size / totalSize) * barWidth;
-    const rect = `<rect x="${offset.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="10" fill="${escapeXml(v.color)}" />`;
-    offset += w;
+    const w = Math.max(6, (v.size / totalSize) * usableWidth);
+    const rect = `<rect x="${offset.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="12" rx="4" fill="${escapeXml(v.color)}" />`;
+    offset += w + gap;
     return rect;
   })
   .join("");
 
-const labels = top
+const langRows = top
   .map(([name, v], i) => {
     const pct = ((v.size / totalSize) * 100).toFixed(1);
-    const col = i % 2 === 0 ? 22 : 232;
-    const row = 104 + Math.floor(i / 2) * 28;
+    const col = i % 2 === 0 ? 20 : 242;
+    const row = 116 + Math.floor(i / 2) * 38;
     return `
-    <circle cx="${col + 4}" cy="${row - 4}" r="4.5" fill="${escapeXml(v.color)}" />
-    <text x="${col + 15}" y="${row}" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">${escapeXml(name)} <tspan fill="#8b949e">${pct}%</tspan></text>`;
+    <circle cx="${col + 6}" cy="${row - 4}" r="4.5" fill="${escapeXml(v.color)}" />
+    <text x="${col + 20}" y="${row}" fill="#e6edf3" font-size="12.5">${escapeXml(name)}</text>
+    <text x="${col + 198}" y="${row}" text-anchor="end" fill="#00f0ff" font-size="12.5" font-weight="700">${pct}%</text>`;
   })
   .join("");
 
-const langsSvg = `<svg width="450" height="195" viewBox="0 0 450 195" fill="none" xmlns="http://www.w3.org/2000/svg">
-  ${hudFrame(450, 195, "TOP_LANGUAGES", "BYTES")}
-  <g transform="translate(22, 56)">
-    <rect x="0" y="0" width="${barWidth}" height="10" rx="5" fill="#161b22"/>
-    ${bars}
+const langsSvg = `<svg width="460" height="240" viewBox="0 0 460 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  ${panelShell(460, 240)}
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+    <circle cx="28" cy="30" r="4" fill="#00f0ff"/>
+    <text x="40" y="34" fill="#e6edf3" font-size="12" font-weight="700" letter-spacing="1.2">LANG_MATRIX <tspan fill="#5c6b7a">// TOP ${top.length}</tspan></text>
+    <text x="436" y="34" text-anchor="end" fill="#8b949e" font-size="10.5" letter-spacing="1">BYTE_SHARE</text>
+    <line x1="20" y1="50" x2="440" y2="50" stroke="#1f2937"/>
+
+    <g transform="translate(20, 72)">
+      ${bars}
+    </g>
+    ${langRows}
   </g>
-  ${labels}
 </svg>`;
 
 // Fetch contribution calendars by calendar year from account creation to now
@@ -298,9 +318,9 @@ const totalContribLabel = `${formatShortDate(createdDate)} - Present`;
 const currentRangeLabel =
   currentLen > 0
     ? currentStart === currentEnd
-      ? formatShortDate(currentStart)
+      ? `${formatShortDate(currentStart)} · ${timeZone}`
       : `${formatShortDate(currentStart)} - ${formatShortDate(currentEnd)}`
-    : formatShortDate(today);
+    : `${formatShortDate(today)} · ${timeZone}`;
 const longestRangeLabel =
   longestLen > 0
     ? longestStart === longestEnd
@@ -308,9 +328,9 @@ const longestRangeLabel =
       : `${formatShortDate(longestStart)} - ${formatShortDate(longestEnd)}`
     : "N/A";
 
-const radius = 34;
+const radius = 42;
 const circumference = 2 * Math.PI * radius;
-const streakTargetDays = 30;
+const streakTargetDays = 14;
 const ratio =
   currentLen > 0
     ? Math.max(0.18, Math.min(1, currentLen / streakTargetDays))
@@ -318,26 +338,26 @@ const ratio =
 const arcLen = (circumference * ratio).toFixed(1);
 const gapLen = (circumference - Number(arcLen)).toFixed(1);
 
-// 3. streak.svg (680x195)
-const streakSvg = `<svg width="680" height="195" viewBox="0 0 680 195" fill="none" xmlns="http://www.w3.org/2000/svg">
-  ${hudFrame(680, 195, "[04] NETWORK_TELEMETRY // STREAK", "ALL_TIME")}
-  <line x1="226" y1="52" x2="226" y2="174" stroke="#1f2937" stroke-dasharray="4 4"/>
-  <line x1="453" y1="52" x2="453" y2="174" stroke="#1f2937" stroke-dasharray="4 4"/>
+// 3. streak.svg (940x195) — no duplicate [04] header bar
+const streakSvg = `<svg width="940" height="195" viewBox="0 0 940 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+  ${panelShell(940, 195)}
+  <line x1="313" y1="32" x2="313" y2="163" stroke="#1f2937"/>
+  <line x1="627" y1="32" x2="627" y2="163" stroke="#1f2937"/>
 
   <g text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
-    <text x="113" y="94" fill="#e6edf3" font-size="30" font-weight="700">${totalContributions}</text>
-    <text x="113" y="130" fill="#00f0ff" font-size="12.5" font-weight="700" letter-spacing="0.8">TOTAL CONTRIBUTIONS</text>
-    <text x="113" y="156" fill="#8b949e" font-size="11">${escapeXml(totalContribLabel)}</text>
+    <text x="156" y="54" fill="#8b949e" font-size="11.5" letter-spacing="1.4">TOTAL CONTRIBUTIONS</text>
+    <text x="156" y="108" fill="#e6edf3" font-size="38" font-weight="700">${totalContributions}</text>
+    <text x="156" y="156" fill="#00f0ff" font-size="12">${escapeXml(totalContribLabel)}</text>
 
-    <circle cx="340" cy="88" r="${radius}" stroke="#1f2937" stroke-width="5" fill="#111923"/>
-    <circle cx="340" cy="88" r="${radius}" stroke="#00f0ff" stroke-width="4" stroke-dasharray="${arcLen} ${gapLen}" stroke-linecap="round" fill="none" transform="rotate(-90 340 88)"/>
-    <text x="340" y="97" fill="#00ff41" font-size="26" font-weight="700">${currentLen}</text>
-    <text x="340" y="142" fill="#00f0ff" font-size="12.5" font-weight="700" letter-spacing="0.8">CURRENT STREAK</text>
-    <text x="340" y="164" fill="#8b949e" font-size="11">${escapeXml(currentRangeLabel)}</text>
+    <circle cx="470" cy="88" r="${radius}" stroke="#1f2937" stroke-width="7" fill="none"/>
+    <circle cx="470" cy="88" r="${radius}" stroke="#00ff41" stroke-width="7" stroke-dasharray="${arcLen} ${gapLen}" stroke-linecap="round" fill="none" transform="rotate(-90 470 88)"/>
+    <text x="470" y="99" fill="#00ff41" font-size="28" font-weight="700">${currentLen}</text>
+    <text x="470" y="152" fill="#e6edf3" font-size="11.5" font-weight="700" letter-spacing="1.4">CURRENT STREAK</text>
+    <text x="470" y="172" fill="#8b949e" font-size="11">${escapeXml(currentRangeLabel)}</text>
 
-    <text x="566" y="94" fill="#e6edf3" font-size="30" font-weight="700">${longestLen}</text>
-    <text x="566" y="130" fill="#00f0ff" font-size="12.5" font-weight="700" letter-spacing="0.8">LONGEST STREAK</text>
-    <text x="566" y="156" fill="#8b949e" font-size="11">${escapeXml(longestRangeLabel)}</text>
+    <text x="783" y="54" fill="#8b949e" font-size="11.5" letter-spacing="1.4">LONGEST STREAK</text>
+    <text x="783" y="108" fill="#e6edf3" font-size="38" font-weight="700">${longestLen}</text>
+    <text x="783" y="156" fill="#00ff41" font-size="12">${escapeXml(longestRangeLabel)}</text>
   </g>
 </svg>`;
 
