@@ -8,28 +8,25 @@
 
 <br/>
 
-<table width="100%" cellspacing="0" cellpadding="0" rules="none">
-  <tr>
-    <td width="50%" valign="top"><img src="./assets/manifest.svg" width="100%" alt="System Manifest" /></td>
-    <td width="50%" valign="top"><img src="./assets/crypto.svg" width="100%" alt="Cryptographic Identity" /></td>
-  </tr>
-</table>
+<div align="center">
+  <img src="./assets/manifest.svg" width="49%" alt="System Manifest" />
+  <img src="./assets/crypto.svg" width="49%" alt="Cryptographic Identity" />
+</div>
 
 <br/>
 
-<img src="./assets/arsenal.svg" width="100%" alt="Arsenal and Subsystems" />
+<div align="center">
+  <img src="./assets/arsenal.svg" width="100%" alt="Arsenal and Subsystems" />
+</div>
 
-<br/><br/>
+<br/>
 
-<table width="100%" cellspacing="0" cellpadding="0" rules="none">
-  <tr>
-    <td width="50%" valign="top"><img src="./assets/stats.svg" width="100%" alt="SYS_STATS" /></td>
-    <td width="50%" valign="top"><img src="./assets/top-langs.svg" width="100%" alt="LANG_MATRIX" /></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><img src="./assets/streak.svg" width="100%" alt="Streak Telemetry" /></td>
-  </tr>
-</table>
+<div align="center">
+  <img src="./assets/stats.svg" width="49%" alt="SYS_STATS" />
+  <img src="./assets/top-langs.svg" width="49%" alt="LANG_MATRIX" />
+  <br/><br/>
+  <img src="./assets/streak.svg" width="100%" alt="Streak Telemetry" />
+</div>
 
 <br/>
 
