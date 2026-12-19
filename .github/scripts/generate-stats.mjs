@@ -125,10 +125,7 @@ const calendarQuery = `
 const baseData = await graphql(baseQuery, { login });
 const u = baseData.user;
 
-const totalStars = u.repositories.nodes.reduce(
-  (sum, r) => sum + r.stargazerCount,
-  0
-);
+const totalStars = u.repositories.nodes.reduce((sum, r) => sum + r.stargazerCount, 0);
 const totalCommits =
   u.contributionsCollection.totalCommitContributions +
   u.contributionsCollection.restrictedContributionsCount;
@@ -136,7 +133,7 @@ const totalPRs = u.pullRequests.totalCount;
 const totalIssues = u.issues.totalCount;
 const totalRepos = u.repositories.totalCount;
 
-// 1. stats.svg (460x240) — SYS_STATS card
+// 1. stats.svg (460x240) — SYS_STATS tiles
 const statsSvg = `<svg width="460" height="240" viewBox="0 0 460 240" fill="none" xmlns="http://www.w3.org/2000/svg">
   ${panelShell(460, 240)}
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
@@ -145,7 +142,6 @@ const statsSvg = `<svg width="460" height="240" viewBox="0 0 460 240" fill="none
     <text x="436" y="34" text-anchor="end" fill="#00f0ff" font-size="10.5" font-weight="700" letter-spacing="1">GRAPHQL·OK</text>
     <line x1="20" y1="50" x2="440" y2="50" stroke="#1f2937"/>
 
-    <!-- Top row: 2 tiles -->
     <rect x="20" y="64" width="204" height="74" rx="7" fill="#101720" stroke="#1f2937"/>
     <text x="34" y="88" fill="#8b949e" font-size="10.5" letter-spacing="1">TOTAL STARS</text>
     <text x="34" y="122" fill="#00f0ff" font-size="26" font-weight="700">${totalStars}</text>
@@ -154,7 +150,6 @@ const statsSvg = `<svg width="460" height="240" viewBox="0 0 460 240" fill="none
     <text x="250" y="88" fill="#8b949e" font-size="10.5" letter-spacing="1">COMMITS (1Y)</text>
     <text x="250" y="122" fill="#00ff41" font-size="26" font-weight="700">${totalCommits}</text>
 
-    <!-- Bottom row: 3 tiles -->
     <rect x="20" y="148" width="131" height="72" rx="7" fill="#101720" stroke="#1f2937"/>
     <text x="32" y="170" fill="#8b949e" font-size="10" letter-spacing="0.8">PULL REQ</text>
     <text x="32" y="202" fill="#e6edf3" font-size="22" font-weight="700">${totalPRs}</text>
@@ -169,7 +164,7 @@ const statsSvg = `<svg width="460" height="240" viewBox="0 0 460 240" fill="none
   </g>
 </svg>`;
 
-// 2. top-langs.svg (460x240) — LANG_MATRIX card
+// 2. top-langs.svg (460x240) — LANG_MATRIX
 const langMap = new Map();
 for (const repo of u.repositories.nodes) {
   for (const edge of repo.languages.edges) {
@@ -177,16 +172,11 @@ for (const repo of u.repositories.nodes) {
       size: 0,
       color: edge.node.color || "#00f0ff",
     };
-    langMap.set(edge.node.name, {
-      size: prev.size + edge.size,
-      color: prev.color,
-    });
+    langMap.set(edge.node.name, { size: prev.size + edge.size, color: prev.color });
   }
 }
 
-const top = [...langMap.entries()]
-  .sort((a, b) => b[1].size - a[1].size)
-  .slice(0, 6);
+const top = [...langMap.entries()].sort((a, b) => b[1].size - a[1].size).slice(0, 6);
 const totalSize = top.reduce((s, [, v]) => s + v.size, 0) || 1;
 
 let offset = 0;
@@ -221,39 +211,25 @@ const langsSvg = `<svg width="460" height="240" viewBox="0 0 460 240" fill="none
     <text x="40" y="34" fill="#e6edf3" font-size="12" font-weight="700" letter-spacing="1.2">LANG_MATRIX <tspan fill="#5c6b7a">// TOP ${top.length}</tspan></text>
     <text x="436" y="34" text-anchor="end" fill="#8b949e" font-size="10.5" letter-spacing="1">BYTE_SHARE</text>
     <line x1="20" y1="50" x2="440" y2="50" stroke="#1f2937"/>
-
-    <g transform="translate(20, 72)">
-      ${bars}
-    </g>
+    <g transform="translate(20, 72)">${bars}</g>
     ${langRows}
   </g>
 </svg>`;
 
-// Fetch contribution calendars by calendar year from account creation to now
 const createdYear = new Date(u.createdAt).getUTCFullYear();
 const currentYear = new Date().getUTCFullYear();
 const dayMap = new Map();
 
 for (let year = createdYear; year <= currentYear; year++) {
   const from = `${year}-01-01T00:00:00Z`;
-  const to =
-    year === currentYear
-      ? new Date().toISOString()
-      : `${year}-12-31T23:59:59Z`;
-
+  const to = year === currentYear ? new Date().toISOString() : `${year}-12-31T23:59:59Z`;
   const calData = await graphql(calendarQuery, { login, from, to });
   const cal = calData.user.contributionsCollection.contributionCalendar;
-
-  console.log(
-    `[stats] ${year}: total=${cal.totalContributions} weeks=${cal.weeks.length}`
-  );
-
+  console.log(`[stats] ${year}: total=${cal.totalContributions} weeks=${cal.weeks.length}`);
   for (const week of cal.weeks) {
     for (const day of week.contributionDays) {
       const prev = dayMap.get(day.date) ?? 0;
-      if (day.contributionCount > prev) {
-        dayMap.set(day.date, day.contributionCount);
-      }
+      if (day.contributionCount > prev) dayMap.set(day.date, day.contributionCount);
     }
   }
 }
@@ -261,49 +237,21 @@ for (let year = createdYear; year <= currentYear; year++) {
 const days = [...dayMap.entries()]
   .map(([date, contributionCount]) => ({ date, contributionCount }))
   .sort((a, b) => a.date.localeCompare(b.date));
-
-const totalContributions = days.reduce(
-  (sum, d) => sum + d.contributionCount,
-  0
-);
-
+const totalContributions = days.reduce((sum, d) => sum + d.contributionCount, 0);
 const today = todayInTz(timeZone);
 
-// Longest streak across full history
-let longestLen = 0;
-let longestStart = null;
-let longestEnd = null;
-let runLen = 0;
-let runStart = null;
-let prevDate = null;
-
+let longestLen = 0, longestStart = null, longestEnd = null, runLen = 0, runStart = null, prevDate = null;
 for (const d of days) {
   if (d.contributionCount > 0) {
-    if (prevDate && prevDay(d.date) === prevDate) {
-      runLen += 1;
-    } else {
-      runLen = 1;
-      runStart = d.date;
-    }
+    if (prevDate && prevDay(d.date) === prevDate) runLen += 1;
+    else { runLen = 1; runStart = d.date; }
     prevDate = d.date;
-    if (runLen >= longestLen) {
-      longestLen = runLen;
-      longestStart = runStart;
-      longestEnd = d.date;
-    }
-  } else {
-    runLen = 0;
-    runStart = null;
-    prevDate = null;
-  }
+    if (runLen >= longestLen) { longestLen = runLen; longestStart = runStart; longestEnd = d.date; }
+  } else { runLen = 0; runStart = null; prevDate = null; }
 }
 
-// Current streak (allows today to be 0 if yesterday had contributions)
-let currentLen = 0;
-let currentStart = null;
-let currentEnd = null;
+let currentLen = 0, currentStart = null, currentEnd = null;
 let cursor = (dayMap.get(today) ?? 0) > 0 ? today : prevDay(today);
-
 if ((dayMap.get(cursor) ?? 0) > 0) {
   currentEnd = cursor;
   while ((dayMap.get(cursor) ?? 0) > 0) {
@@ -330,20 +278,15 @@ const longestRangeLabel =
 
 const radius = 42;
 const circumference = 2 * Math.PI * radius;
-const streakTargetDays = 14;
-const ratio =
-  currentLen > 0
-    ? Math.max(0.18, Math.min(1, currentLen / streakTargetDays))
-    : 0;
+const ratio = currentLen > 0 ? Math.max(0.18, Math.min(1, currentLen / 14)) : 0;
 const arcLen = (circumference * ratio).toFixed(1);
 const gapLen = (circumference - Number(arcLen)).toFixed(1);
 
-// 3. streak.svg (940x195) — no duplicate [04] header bar
+// 3. streak.svg (940x195) — no duplicate [04] banner
 const streakSvg = `<svg width="940" height="195" viewBox="0 0 940 195" fill="none" xmlns="http://www.w3.org/2000/svg">
   ${panelShell(940, 195)}
   <line x1="313" y1="32" x2="313" y2="163" stroke="#1f2937"/>
   <line x1="627" y1="32" x2="627" y2="163" stroke="#1f2937"/>
-
   <g text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
     <text x="156" y="54" fill="#8b949e" font-size="11.5" letter-spacing="1.4">TOTAL CONTRIBUTIONS</text>
     <text x="156" y="108" fill="#e6edf3" font-size="38" font-weight="700">${totalContributions}</text>

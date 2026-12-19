@@ -7,10 +7,7 @@
     <text x="40" y="34" fill="#e6edf3" font-size="12" font-weight="700" letter-spacing="1.2">LANG_MATRIX <tspan fill="#5c6b7a">// TOP 6</tspan></text>
     <text x="436" y="34" text-anchor="end" fill="#8b949e" font-size="10.5" letter-spacing="1">BYTE_SHARE</text>
     <line x1="20" y1="50" x2="440" y2="50" stroke="#1f2937"/>
-
-    <g transform="translate(20, 72)">
-      <rect x="0.0" y="0" width="107.3" height="12" rx="4" fill="#555555" /><rect x="111.3" y="0" width="67.5" height="12" rx="4" fill="#f1e05a" /><rect x="182.8" y="0" width="61.0" height="12" rx="4" fill="#3178c6" /><rect x="247.8" y="0" width="56.2" height="12" rx="4" fill="#dea584" /><rect x="307.9" y="0" width="54.9" height="12" rx="4" fill="#e34c26" /><rect x="366.8" y="0" width="53.2" height="12" rx="4" fill="#3D6117" />
-    </g>
+    <g transform="translate(20, 72)"><rect x="0.0" y="0" width="107.3" height="12" rx="4" fill="#555555" /><rect x="111.3" y="0" width="67.5" height="12" rx="4" fill="#f1e05a" /><rect x="182.8" y="0" width="61.0" height="12" rx="4" fill="#3178c6" /><rect x="247.8" y="0" width="56.2" height="12" rx="4" fill="#dea584" /><rect x="307.9" y="0" width="54.9" height="12" rx="4" fill="#e34c26" /><rect x="366.8" y="0" width="53.2" height="12" rx="4" fill="#3D6117" /></g>
     
     <circle cx="26" cy="112" r="4.5" fill="#555555" />
     <text x="40" y="116" fill="#e6edf3" font-size="12.5">C</text>

@@ -8,7 +8,6 @@
     <text x="436" y="34" text-anchor="end" fill="#00f0ff" font-size="10.5" font-weight="700" letter-spacing="1">GRAPHQL·OK</text>
     <line x1="20" y1="50" x2="440" y2="50" stroke="#1f2937"/>
 
-    <!-- Top row: 2 tiles -->
     <rect x="20" y="64" width="204" height="74" rx="7" fill="#101720" stroke="#1f2937"/>
     <text x="34" y="88" fill="#8b949e" font-size="10.5" letter-spacing="1">TOTAL STARS</text>
     <text x="34" y="122" fill="#00f0ff" font-size="26" font-weight="700">0</text>
@@ -17,7 +16,6 @@
     <text x="250" y="88" fill="#8b949e" font-size="10.5" letter-spacing="1">COMMITS (1Y)</text>
     <text x="250" y="122" fill="#00ff41" font-size="26" font-weight="700">157</text>
 
-    <!-- Bottom row: 3 tiles -->
     <rect x="20" y="148" width="131" height="72" rx="7" fill="#101720" stroke="#1f2937"/>
     <text x="32" y="170" fill="#8b949e" font-size="10" letter-spacing="0.8">PULL REQ</text>
     <text x="32" y="202" fill="#e6edf3" font-size="22" font-weight="700">9</text>
