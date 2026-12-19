@@ -1,0 +1,10 @@
+<svg width="940" height="42" viewBox="0 0 940 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.75" y="0.75" width="938.5" height="40.5" rx="10" fill="#0d1117" stroke="#22303c" stroke-width="1.5" />
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+    <text x="22" y="26" fill="#00f0ff" font-size="12.5" font-weight="700" letter-spacing="1.4">[04] <tspan fill="#e6edf3">NETWORK_TELEMETRY</tspan></text>
+    <rect x="278" y="10" width="54" height="22" rx="6" fill="#0b2418" stroke="#1f3b28" />
+    <circle cx="290" cy="21" r="3.5" fill="#00ff41" />
+    <text x="301" y="25.5" fill="#00ff41" font-size="11" font-weight="700" letter-spacing="1.1">LIVE</text>
+    <text x="918" y="25.5" text-anchor="end" fill="#6e7c8a" font-size="10.5" letter-spacing="1.1">SYNC: 12H CRON · TZ: AMERICA/RECIFE</text>
+  </g>
+</svg>

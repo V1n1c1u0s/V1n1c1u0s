@@ -133,36 +133,55 @@ const totalPRs = u.pullRequests.totalCount;
 const totalIssues = u.issues.totalCount;
 const totalRepos = u.repositories.totalCount;
 
-// 1. stats.svg (460x240) — SYS_STATS tiles
+// 1. stats.svg (460x240) — SYS_STATS with smooth corner-faded lime top edge
 const statsSvg = `<svg width="460" height="240" viewBox="0 0 460 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="stats-cap-grad" x1="0" y1="0" x2="460" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00ff41" stop-opacity="0"/>
+      <stop offset="12%" stop-color="#00ff41" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#00ff41" stop-opacity="1"/>
+      <stop offset="88%" stop-color="#00ff41" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#00ff41" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="stats-cap-vfade" x1="0" y1="0" x2="0" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="stats-cap-mask">
+      <rect x="0" y="0" width="460" height="18" fill="url(#stats-cap-vfade)"/>
+    </mask>
+  </defs>
   ${panelShell(460, 240)}
+  <rect x="1" y="1" width="458" height="4" rx="3" fill="url(#stats-cap-grad)" mask="url(#stats-cap-mask)"/>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
     <circle cx="28" cy="30" r="4" fill="#00ff41"/>
     <text x="40" y="34" fill="#e6edf3" font-size="12" font-weight="700" letter-spacing="1.2">SYS_STATS <tspan fill="#5c6b7a">// ${escapeXml(login.toUpperCase())}</tspan></text>
     <text x="436" y="34" text-anchor="end" fill="#00f0ff" font-size="10.5" font-weight="700" letter-spacing="1">GRAPHQL·OK</text>
-    <line x1="20" y1="50" x2="440" y2="50" stroke="#1f2937"/>
 
-    <rect x="20" y="64" width="204" height="74" rx="7" fill="#101720" stroke="#1f2937"/>
-    <text x="34" y="88" fill="#8b949e" font-size="10.5" letter-spacing="1">TOTAL STARS</text>
-    <text x="34" y="122" fill="#00f0ff" font-size="26" font-weight="700">${totalStars}</text>
+    <!-- Top row -->
+    <rect x="20" y="58" width="204" height="76" rx="6" fill="#0f1620" stroke="#1e2a38"/>
+    <text x="34" y="81" fill="#8b949e" font-size="10" letter-spacing="1.1">TOTAL STARS</text>
+    <text x="34" y="118" fill="#00f0ff" font-size="26" font-weight="700">${totalStars}</text>
 
-    <rect x="236" y="64" width="204" height="74" rx="7" fill="#101720" stroke="#1f2937"/>
-    <text x="250" y="88" fill="#8b949e" font-size="10.5" letter-spacing="1">COMMITS (1Y)</text>
-    <text x="250" y="122" fill="#00ff41" font-size="26" font-weight="700">${totalCommits}</text>
+    <rect x="236" y="58" width="204" height="76" rx="6" fill="#0f1620" stroke="#1e2a38"/>
+    <text x="250" y="81" fill="#8b949e" font-size="10" letter-spacing="1.1">COMMITS (1Y)</text>
+    <text x="250" y="118" fill="#00ff41" font-size="26" font-weight="700">${totalCommits}</text>
 
-    <rect x="20" y="148" width="131" height="72" rx="7" fill="#101720" stroke="#1f2937"/>
-    <text x="32" y="170" fill="#8b949e" font-size="10" letter-spacing="0.8">PULL REQ</text>
-    <text x="32" y="202" fill="#e6edf3" font-size="22" font-weight="700">${totalPRs}</text>
+    <!-- Bottom row -->
+    <rect x="20" y="144" width="131" height="74" rx="6" fill="#0f1620" stroke="#1e2a38"/>
+    <text x="32" y="166" fill="#8b949e" font-size="9.5" letter-spacing="0.9">PULL REQ</text>
+    <text x="32" y="201" fill="#e6edf3" font-size="22" font-weight="700">${totalPRs}</text>
 
-    <rect x="164" y="148" width="132" height="72" rx="7" fill="#101720" stroke="#1f2937"/>
-    <text x="176" y="170" fill="#8b949e" font-size="10" letter-spacing="0.8">ISSUES</text>
-    <text x="176" y="202" fill="#e6edf3" font-size="22" font-weight="700">${totalIssues}</text>
+    <rect x="164" y="144" width="132" height="74" rx="6" fill="#0f1620" stroke="#1e2a38"/>
+    <text x="176" y="166" fill="#8b949e" font-size="9.5" letter-spacing="0.9">ISSUES</text>
+    <text x="176" y="201" fill="#e6edf3" font-size="22" font-weight="700">${totalIssues}</text>
 
-    <rect x="309" y="148" width="131" height="72" rx="7" fill="#101720" stroke="#1f2937"/>
-    <text x="321" y="170" fill="#8b949e" font-size="10" letter-spacing="0.8">OWNED REPOS</text>
-    <text x="321" y="202" fill="#00f0ff" font-size="22" font-weight="700">${totalRepos}</text>
+    <rect x="309" y="144" width="131" height="74" rx="6" fill="#0f1620" stroke="#1e2a38"/>
+    <text x="321" y="166" fill="#8b949e" font-size="9.5" letter-spacing="0.9">OWNED REPOS</text>
+    <text x="321" y="201" fill="#00f0ff" font-size="22" font-weight="700">${totalRepos}</text>
   </g>
 </svg>`;
+
 
 // 2. top-langs.svg (460x240) — LANG_MATRIX
 const langMap = new Map();
@@ -204,14 +223,32 @@ const langRows = top
   })
   .join("");
 
+// 2. top-langs.svg (460x240) — LANG_MATRIX with smooth corner-faded cyan top edge
 const langsSvg = `<svg width="460" height="240" viewBox="0 0 460 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="langs-cap-grad" x1="0" y1="0" x2="460" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0"/>
+      <stop offset="12%" stop-color="#00f0ff" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#00f0ff" stop-opacity="1"/>
+      <stop offset="88%" stop-color="#00f0ff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="langs-cap-vfade" x1="0" y1="0" x2="0" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="langs-cap-mask">
+      <rect x="0" y="0" width="460" height="18" fill="url(#langs-cap-vfade)"/>
+    </mask>
+  </defs>
   ${panelShell(460, 240)}
+  <rect x="1" y="1" width="458" height="4" rx="3" fill="url(#langs-cap-grad)" mask="url(#langs-cap-mask)"/>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
     <circle cx="28" cy="30" r="4" fill="#00f0ff"/>
     <text x="40" y="34" fill="#e6edf3" font-size="12" font-weight="700" letter-spacing="1.2">LANG_MATRIX <tspan fill="#5c6b7a">// TOP ${top.length}</tspan></text>
     <text x="436" y="34" text-anchor="end" fill="#8b949e" font-size="10.5" letter-spacing="1">BYTE_SHARE</text>
-    <line x1="20" y1="50" x2="440" y2="50" stroke="#1f2937"/>
-    <g transform="translate(20, 72)">${bars}</g>
+
+    <g transform="translate(20, 66)">${bars}</g>
     ${langRows}
   </g>
 </svg>`;
