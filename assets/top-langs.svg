@@ -1,24 +1,22 @@
 <svg width="460" height="240" viewBox="0 0 460 240" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="langs-cap-grad" x1="0" y1="0" x2="460" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="langs-top-glow" x1="0" y1="0" x2="460" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#00f0ff" stop-opacity="0"/>
-      <stop offset="12%" stop-color="#00f0ff" stop-opacity="0.95"/>
+      <stop offset="18%" stop-color="#00f0ff" stop-opacity="0.85"/>
       <stop offset="50%" stop-color="#00f0ff" stop-opacity="1"/>
-      <stop offset="88%" stop-color="#00f0ff" stop-opacity="0.95"/>
+      <stop offset="82%" stop-color="#00f0ff" stop-opacity="0.85"/>
       <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="langs-cap-vfade" x1="0" y1="0" x2="0" y2="18" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    <linearGradient id="langs-top-wash" x1="0" y1="0" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
     </linearGradient>
-    <mask id="langs-cap-mask">
-      <rect x="0" y="0" width="460" height="18" fill="url(#langs-cap-vfade)"/>
-    </mask>
   </defs>
   
   <rect width="460" height="240" rx="10" fill="#0d1117"/>
   <rect x="0.75" y="0.75" width="458.5" height="238.5" rx="9.25" stroke="#1f2937" stroke-width="1.5"/>
-  <rect x="1" y="1" width="458" height="4" rx="3" fill="url(#langs-cap-grad)" mask="url(#langs-cap-mask)"/>
+  <rect x="2" y="2" width="456" height="42" rx="8" fill="url(#langs-top-wash)"/>
+  <rect x="14" y="1" width="432" height="2.5" rx="1.25" fill="url(#langs-top-glow)"/>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
     <circle cx="28" cy="30" r="4" fill="#00f0ff"/>
     <text x="40" y="34" fill="#e6edf3" font-size="12" font-weight="700" letter-spacing="1.2">LANG_MATRIX <tspan fill="#5c6b7a">// TOP 6</tspan></text>

@@ -1,24 +1,22 @@
 <svg width="460" height="240" viewBox="0 0 460 240" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="stats-cap-grad" x1="0" y1="0" x2="460" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="stats-top-glow" x1="0" y1="0" x2="460" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#00ff41" stop-opacity="0"/>
-      <stop offset="12%" stop-color="#00ff41" stop-opacity="0.95"/>
+      <stop offset="18%" stop-color="#00ff41" stop-opacity="0.85"/>
       <stop offset="50%" stop-color="#00ff41" stop-opacity="1"/>
-      <stop offset="88%" stop-color="#00ff41" stop-opacity="0.95"/>
+      <stop offset="82%" stop-color="#00ff41" stop-opacity="0.85"/>
       <stop offset="100%" stop-color="#00ff41" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="stats-cap-vfade" x1="0" y1="0" x2="0" y2="18" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    <linearGradient id="stats-top-wash" x1="0" y1="0" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00ff41" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#00ff41" stop-opacity="0"/>
     </linearGradient>
-    <mask id="stats-cap-mask">
-      <rect x="0" y="0" width="460" height="18" fill="url(#stats-cap-vfade)"/>
-    </mask>
   </defs>
   
   <rect width="460" height="240" rx="10" fill="#0d1117"/>
   <rect x="0.75" y="0.75" width="458.5" height="238.5" rx="9.25" stroke="#1f2937" stroke-width="1.5"/>
-  <rect x="1" y="1" width="458" height="4" rx="3" fill="url(#stats-cap-grad)" mask="url(#stats-cap-mask)"/>
+  <rect x="2" y="2" width="456" height="42" rx="8" fill="url(#stats-top-wash)"/>
+  <rect x="14" y="1" width="432" height="2.5" rx="1.25" fill="url(#stats-top-glow)"/>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
     <circle cx="28" cy="30" r="4" fill="#00ff41"/>
     <text x="40" y="34" fill="#e6edf3" font-size="12" font-weight="700" letter-spacing="1.2">SYS_STATS <tspan fill="#5c6b7a">// V1N1C1U0S</tspan></text>
@@ -31,7 +29,7 @@
 
     <rect x="236" y="58" width="204" height="76" rx="6" fill="#0f1620" stroke="#1e2a38"/>
     <text x="250" y="81" fill="#8b949e" font-size="10" letter-spacing="1.1">COMMITS (1Y)</text>
-    <text x="250" y="118" fill="#00ff41" font-size="26" font-weight="700">162</text>
+    <text x="250" y="118" fill="#00ff41" font-size="26" font-weight="700">163</text>
 
     <!-- Bottom row -->
     <rect x="20" y="144" width="131" height="74" rx="6" fill="#0f1620" stroke="#1e2a38"/>
