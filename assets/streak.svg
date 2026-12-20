@@ -6,14 +6,14 @@
   <line x1="627" y1="32" x2="627" y2="163" stroke="#1f2937"/>
   <g text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
     <text x="156" y="54" fill="#8b949e" font-size="11.5" letter-spacing="1.4">TOTAL CONTRIBUTIONS</text>
-    <text x="156" y="108" fill="#e6edf3" font-size="38" font-weight="700">506</text>
+    <text x="156" y="108" fill="#e6edf3" font-size="38" font-weight="700">536</text>
     <text x="156" y="156" fill="#00f0ff" font-size="12">Jan 11, 2021 - Present</text>
 
     <circle cx="470" cy="88" r="42" stroke="#1f2937" stroke-width="7" fill="none"/>
-    <circle cx="470" cy="88" r="42" stroke="#00ff41" stroke-width="7" stroke-dasharray="47.5 216.4" stroke-linecap="round" fill="none" transform="rotate(-90 470 88)"/>
-    <text x="470" y="99" fill="#00ff41" font-size="28" font-weight="700">2</text>
+    <circle cx="470" cy="88" r="42" stroke="#00ff41" stroke-width="7" stroke-dasharray="56.5 207.4" stroke-linecap="round" fill="none" transform="rotate(-90 470 88)"/>
+    <text x="470" y="99" fill="#00ff41" font-size="28" font-weight="700">3</text>
     <text x="470" y="152" fill="#e6edf3" font-size="11.5" font-weight="700" letter-spacing="1.4">CURRENT STREAK</text>
-    <text x="470" y="172" fill="#8b949e" font-size="11">Dec 18, 2026 - Dec 19, 2026</text>
+    <text x="470" y="172" fill="#8b949e" font-size="11">Dec 18, 2026 - Dec 20, 2026</text>
 
     <text x="783" y="54" fill="#8b949e" font-size="11.5" letter-spacing="1.4">LONGEST STREAK</text>
     <text x="783" y="108" fill="#e6edf3" font-size="38" font-weight="700">6</text>
