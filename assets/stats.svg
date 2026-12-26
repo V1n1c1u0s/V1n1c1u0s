@@ -29,12 +29,12 @@
 
     <rect x="236" y="58" width="204" height="76" rx="6" fill="#0f1620" stroke="#1e2a38"/>
     <text x="250" y="81" fill="#8b949e" font-size="10" letter-spacing="1.1">COMMITS (1Y)</text>
-    <text x="250" y="118" fill="#00ff41" font-size="26" font-weight="700">210</text>
+    <text x="250" y="118" fill="#00ff41" font-size="26" font-weight="700">224</text>
 
     <!-- Bottom row -->
     <rect x="20" y="144" width="131" height="74" rx="6" fill="#0f1620" stroke="#1e2a38"/>
     <text x="32" y="166" fill="#8b949e" font-size="9.5" letter-spacing="0.9">PULL REQ</text>
-    <text x="32" y="201" fill="#e6edf3" font-size="22" font-weight="700">24</text>
+    <text x="32" y="201" fill="#e6edf3" font-size="22" font-weight="700">29</text>
 
     <rect x="164" y="144" width="132" height="74" rx="6" fill="#0f1620" stroke="#1e2a38"/>
     <text x="176" y="166" fill="#8b949e" font-size="9.5" letter-spacing="0.9">ISSUES</text>
