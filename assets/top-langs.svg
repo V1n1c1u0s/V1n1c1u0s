@@ -22,25 +22,25 @@
     <text x="40" y="34" fill="#e6edf3" font-size="12" font-weight="700" letter-spacing="1.2">LANG_MATRIX <tspan fill="#5c6b7a">// TOP 6</tspan></text>
     <text x="436" y="34" text-anchor="end" fill="#8b949e" font-size="10.5" letter-spacing="1">BYTE_SHARE</text>
 
-    <g transform="translate(20, 66)"><rect x="0.0" y="0" width="92.3" height="12" rx="4" fill="#555555" /><rect x="96.3" y="0" width="74.9" height="12" rx="4" fill="#dea584" /><rect x="175.2" y="0" width="68.9" height="12" rx="4" fill="#3178c6" /><rect x="248.1" y="0" width="60.1" height="12" rx="4" fill="#f1e05a" /><rect x="312.1" y="0" width="56.6" height="12" rx="4" fill="#3572A5" /><rect x="372.8" y="0" width="47.2" height="12" rx="4" fill="#e34c26" /></g>
+    <g transform="translate(20, 66)"><rect x="0.0" y="0" width="91.4" height="12" rx="4" fill="#555555" /><rect x="95.4" y="0" width="77.0" height="12" rx="4" fill="#dea584" /><rect x="176.4" y="0" width="69.1" height="12" rx="4" fill="#3178c6" /><rect x="249.6" y="0" width="59.5" height="12" rx="4" fill="#f1e05a" /><rect x="313.1" y="0" width="56.1" height="12" rx="4" fill="#3572A5" /><rect x="373.2" y="0" width="46.8" height="12" rx="4" fill="#e34c26" /></g>
     
     <circle cx="26" cy="112" r="4.5" fill="#555555" />
     <text x="40" y="116" fill="#e6edf3" font-size="12.5">C</text>
-    <text x="218" y="116" text-anchor="end" fill="#00f0ff" font-size="12.5" font-weight="700">23.1%</text>
+    <text x="218" y="116" text-anchor="end" fill="#00f0ff" font-size="12.5" font-weight="700">22.9%</text>
     <circle cx="248" cy="112" r="4.5" fill="#dea584" />
     <text x="262" y="116" fill="#e6edf3" font-size="12.5">Rust</text>
-    <text x="440" y="116" text-anchor="end" fill="#00f0ff" font-size="12.5" font-weight="700">18.7%</text>
+    <text x="440" y="116" text-anchor="end" fill="#00f0ff" font-size="12.5" font-weight="700">19.3%</text>
     <circle cx="26" cy="150" r="4.5" fill="#3178c6" />
     <text x="40" y="154" fill="#e6edf3" font-size="12.5">TypeScript</text>
-    <text x="218" y="154" text-anchor="end" fill="#00f0ff" font-size="12.5" font-weight="700">17.2%</text>
+    <text x="218" y="154" text-anchor="end" fill="#00f0ff" font-size="12.5" font-weight="700">17.3%</text>
     <circle cx="248" cy="150" r="4.5" fill="#f1e05a" />
     <text x="262" y="154" fill="#e6edf3" font-size="12.5">JavaScript</text>
-    <text x="440" y="154" text-anchor="end" fill="#00f0ff" font-size="12.5" font-weight="700">15.0%</text>
+    <text x="440" y="154" text-anchor="end" fill="#00f0ff" font-size="12.5" font-weight="700">14.9%</text>
     <circle cx="26" cy="188" r="4.5" fill="#3572A5" />
     <text x="40" y="192" fill="#e6edf3" font-size="12.5">Python</text>
-    <text x="218" y="192" text-anchor="end" fill="#00f0ff" font-size="12.5" font-weight="700">14.2%</text>
+    <text x="218" y="192" text-anchor="end" fill="#00f0ff" font-size="12.5" font-weight="700">14.0%</text>
     <circle cx="248" cy="188" r="4.5" fill="#e34c26" />
     <text x="262" y="192" fill="#e6edf3" font-size="12.5">HTML</text>
-    <text x="440" y="192" text-anchor="end" fill="#00f0ff" font-size="12.5" font-weight="700">11.8%</text>
+    <text x="440" y="192" text-anchor="end" fill="#00f0ff" font-size="12.5" font-weight="700">11.7%</text>
   </g>
 </svg>
